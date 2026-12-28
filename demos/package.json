@@ -1,0 +1,9 @@
+{
+  "name": "demos-tourneur",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "esbuild vendor-src/three-entry.js --bundle --minify --format=iife --global-name=THREE --outfile=lib/three.bundle.js"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "0.170.0" }
+}
