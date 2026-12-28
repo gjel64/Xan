@@ -1,4 +1,4 @@
-/* bois.js — moteur commun aux cinq démos (three.js r170 dans three.bundle.js)
+/* bois.js — moteur commun aux trois démos (three.js r170 dans three.bundle.js)
    Unité : 1 = 10 cm. Une pièce = un profil (rayon, hauteur) que l'on fait tourner,
    comme sur le tour. Le bois est une texture « pleine » : les cernes, les nœuds et
    l'aubier existent dans le volume, la forme ne fait que les révéler. */
@@ -57,7 +57,7 @@
     }}
     float u=champ*uVeine.x+n3(vec3(champ*1.7+s,3.,s))*2.6;
     float fw=fwidth(u), id=floor(u), f=u-id;
-    float an=smoothstep(.08,.86,f)*(1.-smoothstep(.9,1.,f))*(.5+.9*h3(vec3(id,s,1.)));
+    float an=smoothstep(.08,.86,f)*(1.-smoothstep(1.-clamp(fw*1.6,.1,.5),1.,f))*(.5+.9*h3(vec3(id,s,1.)));
     an=mix(an,.42,smoothstep(.3,1.2,fw));
     float px=length(fwidth(q))+1e-5;
     float fin=1.-smoothstep(.006,.03,px);
@@ -129,7 +129,7 @@
         .replace('#include <roughnessmap_fragment>', `float roughnessFactor=clamp(uRug+(.5-bo.grain)*.22,.12,1.);`)
         .replace('#include <normal_fragment_maps>', `
           { vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);
-            float g=bo.grain; vec2 dg=vec2(dFdx(g),dFdy(g))*.012*uRelief;
+            float g=bo.grain; vec2 dg=vec2(dFdx(g),dFdy(g))*.012*uRelief, lg=vec2(length(px),length(py))+1e-6; dg=clamp(dg/lg,-.16,.16)*lg;
             vec3 r1=cross(py,normal),r2=cross(normal,px); float det=dot(px,r1);
             normal=normalize(abs(det)*normal-sign(det)*(dg.x*r1+dg.y*r2)); }`)
         .replace('#include <emissivemap_fragment>', `

@@ -2,16 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Cinq directions pour Xan</title>
-<meta name="claude:search" content="Sommaire de cinq démos de site pour un tourneur sur bois : la lumière, le tour, les cernes, l’étagère, pièce à pièce. Chaque bande de couleur montre une vue, l’idée et ce qu’elle demande, avec un lien pour ouvrir la démo.">
+<title>Trois étagères pour Xan</title>
+<meta name="claude:search" content="Sommaire de trois démos de site pour un tourneur sur bois, chacune avec son étagère : la lumière, les cernes, l’étagère. Chaque bande de couleur montre une vue, l’idée et ce qu’elle demande, avec un lien pour ouvrir la démo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Hanken Grotesk";src:url(lib/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Young Serif";src:url(lib/fonts/young-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Archivo;src:url(lib/fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Bodoni Moda";src:url(lib/fonts/bodoni-moda-latin-standard-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Playwrite FR";src:url(lib/fonts/playwrite-fr-moderne-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Rozha One";src:url(lib/fonts/rozha-one-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:#181410;font:450 17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -32,18 +30,16 @@ dt{font-weight:700}dd{margin:0 0 .6em;max-width:31em}
 </style>
 </head>
 <body>
-<div class="tete"><h1>Cinq directions pour le site de Xan</h1><p>Chaque démo est une vraie page qui bouge : ouvrez, faites défiler, touchez. Les pièces sont des modèles inventés, les textes et les dimensions aussi. On choisit une idée, pas encore un contenu.</p></div>
+<div class="tete"><h1>Trois étagères pour le site de Xan</h1><p>Chaque démo est une vraie page qui bouge : ouvrez, faites défiler, touchez. Les pièces sont des modèles inventés, les textes et les dimensions aussi. Les trois montrent les mêmes pièces, pour ne comparer que l’idée.</p></div>
 <main id="liste"></main>
 <script>
 {
 const D = [
-  ['1-lumiere', 'La lumière', '#4a161b', '#f8e6d6', '400 clamp(34px,3.6vw,54px) "Young Serif",serif', 'Une pièce sombre, une lampe éteinte. On tire le cordon et le bois s’allume.', 'Tirez le cordon, puis faites défiler de lampe en lampe.', 'Les abat-jour avant tout. Le reste passe au second plan.', 'Chaque lampe photographiée allumée et éteinte.'],
-  ['2-tour', 'Le tour', '#7f9168', '#14190e', '800 clamp(32px,3.3vw,50px) Archivo,sans-serif', 'Le bloc tourne déjà. On prend l’outil, les copeaux volent, et on comprend que c’est difficile.', 'Sculptez le bloc, à la souris ou au doigt, puis « Voir ma lampe ».', 'Le savoir-faire. C’est le geste qui impressionne, il n’a pas à se vanter.', 'Quelques courtes vidéos de lui au travail.'],
-  ['3-cernes', 'Les cernes', '#ffffff', '#1a37c4', '500 clamp(36px,3.9vw,60px) "Bodoni Moda",serif', 'Une gravure à l’encre bleue : les cernes de l’arbre se soulèvent et deviennent des pièces.', 'Faites défiler, puis passez sur les noms de la liste.', 'Un univers d’artiste, reconnaissable aussi sur une carte ou une étiquette.', 'Surtout la silhouette des pièces ; les photos viennent sur les fiches.'],
-  ['4-etagere', 'L’étagère', '#86abb0', '#152022', '400 clamp(27px,2.8vw,42px)/1.4 "Playwrite FR",cursive', 'Le mur de l’atelier, éclairé à l’heure qu’il est. Le soir, les lampes s’allument.', 'Bougez l’heure, cliquez une pièce et faites-la tourner.', 'Toute la variété : lampes, bols, petites choses. La plus proche d’une boutique.', 'Un tour complet en photos de chaque pièce.'],
-  ['5-piece', 'Pièce à pièce', '#f4b400', '#2b140c', '400 clamp(38px,4.2vw,64px) "Rozha One",serif', 'Une seule pièce, énorme, sur une couleur franche. Elle se transforme en la suivante.', 'Attendez l’arrivée, faites défiler, lancez la toupie.', 'L’objet lui-même, traité comme dans un musée joyeux.', 'Un tour complet en photos, sur peu de pièces mais les plus belles.'],
+  ['1-lumiere', 1, 'La lumière', '#4a161b', '#f8e6d6', '400 clamp(34px,3.6vw,54px) "Young Serif",serif', 'Une pièce sombre. On tire le cordon, l’étagère sort du noir, puis la lampe descend le long du mur et les ombres glissent avec elle.', 'Tirez le cordon, faites défiler, prenez une pièce. Tout en bas, éteignez en partant.', 'Les abat-jour, et la façon dont la lumière traverse le bois.', 'Chaque lampe photographiée allumée et éteinte.'],
+  ['3-cernes', 3, 'Les cernes', '#ffffff', '#1a37c4', '500 clamp(36px,3.9vw,60px) "Bodoni Moda",serif', 'Une gravure à l’encre bleue. La tranche d’arbre se soulève et va se ranger sur une étagère dessinée, où chaque pièce pousse de sa propre tranche.', 'Faites défiler sans vous presser, cliquez une pièce, puis allez jusqu’au bout.', 'Un univers d’artiste, reconnaissable aussi sur une carte ou une étiquette.', 'Surtout la silhouette des pièces ; les photos viennent sur les fiches.'],
+  ['4-etagere', 4, 'L’étagère', '#86abb0', '#152022', '400 clamp(27px,2.8vw,42px)/1.4 "Playwrite FR",cursive', 'Tout le mur de l’atelier d’un seul regard, éclairé à l’heure qu’il est. Ensuite on s’approche et on longe les planches.', 'Bougez l’heure jusqu’au soir, faites défiler, faites tourner une pièce.', 'Toute la variété : lampes, bols, petites choses. La plus proche d’une boutique.', 'Un tour complet en photos de chaque pièce.'],
 ];
-document.getElementById('liste').innerHTML = D.map(([f, t, c, e, p, idee, faire, montre, faut], i) => `<a class="d" href="${f}.html" style="--f:${c};--e:${e};--t:${p.replace(/"/g, '&quot;')}"><img src="lib/vues/${f}.jpg" width="1440" height="900" alt="Aperçu de la démo ${t}"${i ? ' loading="lazy"' : ''}><div><h2${f === '2-tour' ? ' style="font-stretch:125%;letter-spacing:-.03em"' : f === '4-etagere' ? ' style="line-height:1.6"' : ''}>${i + 1}. ${t}</h2><p>${idee}</p><dl><dt>À essayer</dt><dd>${faire}</dd><dt>Ce que ça met en avant</dt><dd>${montre}</dd><dt>Ce qu’il faudra</dt><dd>${faut}</dd></dl><span class="go">Ouvrir la démo</span></div></a>`).join('');
+document.getElementById('liste').innerHTML = D.map(([f, n, t, c, e, p, idee, faire, montre, faut], i) => `<a class="d" href="${f}.html" style="--f:${c};--e:${e};--t:${p.replace(/"/g, '&quot;')}"><img src="lib/vues/${f}.jpg" width="1440" height="900" alt="Aperçu de la démo ${t}"${i ? ' loading="lazy"' : ''}><div><h2${f === '4-etagere' ? ' style="line-height:1.6"' : ''}>${n}. ${t}</h2><p>${idee}</p><dl><dt>À essayer</dt><dd>${faire}</dd><dt>Ce que ça met en avant</dt><dd>${montre}</dd><dt>Ce qu’il faudra</dt><dd>${faut}</dd></dl><span class="go">Ouvrir la démo</span></div></a>`).join('');
 }
 </script>
 </body>

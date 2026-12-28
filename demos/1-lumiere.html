@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Démo 1 – La lumière</title>
-<meta name="claude:search" content="Démo de site pour un tourneur sur bois : une pièce sombre, un abat-jour en bois éteint, un cordon à tirer. La lumière traverse le bois et révèle le mur, le titre et la suite de la collection.">
+<meta name="claude:search" content="Démo de site pour un tourneur sur bois : une pièce sombre, un cordon à tirer. La lampe s’allume, une étagère sort du noir, puis la lampe descend le long du mur et éclaire chaque pièce en passant.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Young Serif";src:url(lib/fonts/young-serif-latin-400-normal.woff2) format("woff2");font-display:block}
@@ -16,233 +16,216 @@ body{margin:0;color:var(--craie);font:400 17px/1.55 "Hanken Grotesk",system-ui,s
 .pret #scene{opacity:1}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--craie);outline-offset:4px;border-radius:4px}
-header{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:26px max(4vw,20px)}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:26px max(4vw,20px);transition:opacity .4s}
 header b{font:400 25px/1 "Young Serif",Georgia,serif}
 nav{display:flex;gap:26px}
 nav a,header b a{text-decoration:none}
 nav a:hover{text-decoration:underline}
-main{position:relative;z-index:2;pointer-events:none}
-main a,main button{pointer-events:auto}
-section{min-height:135vh;padding:0 max(7vw,20px);display:flex;align-items:center}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#cordon{position:fixed;z-index:4;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border:0;border-radius:50%;background:none;cursor:grab;touch-action:none;pointer-events:auto}
+#noms{position:fixed;inset:0;z-index:3;overflow:clip;pointer-events:none}
+.piece{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer}
+.piece span{position:absolute;top:100%;left:var(--x,50%);translate:-50% 0;height:var(--u);display:flex;align-items:center;font-size:15px;white-space:nowrap;color:#ffe9d6;transition:opacity .35s;text-shadow:0 1px 6px #3a0d10}
+.piece.vu span{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.piece:focus-visible{outline:2px solid var(--craie);outline-offset:2px;border-radius:4px}
+.eteint .piece span,.loin .piece span{opacity:0!important}
+#cordon{position:fixed;z-index:4;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border:0;border-radius:50%;background:none;cursor:grab;touch-action:none}
 #cordon:active{cursor:grabbing}
-#invite{position:fixed;z-index:3;left:0;top:0;font-size:17px;white-space:nowrap;pointer-events:none;transition:opacity .5s;color:var(--craie)}
+#invite{position:fixed;z-index:4;left:0;top:0;white-space:nowrap;pointer-events:none;transition:opacity .5s}
 #invite.off{opacity:0}
-.fiche{max-width:min(38vw,31em)}.fiche p{max-width:24em}
-.fiche.d{margin-left:auto}
-h2{font:400 clamp(32px,3.6vw,52px)/1.06 "Young Serif",Georgia,serif;margin:0 0 .45em;text-wrap:balance}
-.fiche p{margin:0 0 1.1em;color:var(--craie)}
-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 18px;font-size:16px}
+main{position:relative;z-index:2;pointer-events:none}
+#haut{height:100vh}
+#fin{height:210vh;display:flex;align-items:flex-end;padding:0 max(4vw,20px) 8vh}
+#fin>div{width:min(34vw,30em);transition:opacity .5s}
+#fin a{pointer-events:auto}
+h2{font:400 clamp(32px,3.6vw,54px)/1.06 "Young Serif",Georgia,serif;margin:0 0 .4em;text-wrap:balance}
+#fin p{margin:0 0 1.4em;max-width:25em}
+.bouton,#fiche button,#fiche .demander{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--craie);color:#2a1518;text-decoration:none;font:600 16px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.bouton:hover,#fiche .demander:hover{background:#fff}
+#fiche{position:fixed;z-index:8;right:max(6vw,20px);top:50%;width:min(34vw,25em);translate:0 calc(-50% + 18px);opacity:0;visibility:hidden;transition:opacity .35s,translate .5s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+#fiche.la{opacity:1;visibility:visible;translate:0 -50%;transition:opacity .5s .15s,translate .6s .1s cubic-bezier(.2,.8,.2,1)}
+#fiche p{margin:0 0 1.1em}
+dl{margin:0 0 1.8em;display:grid;grid-template-columns:auto 1fr;gap:3px 18px}
 dt{color:var(--doux)}dd{margin:0}
-#fin{min-height:150vh;align-items:flex-end;padding-bottom:7vh}
-#fin>div{width:100%;display:flex;gap:24px 60px;align-items:end;justify-content:space-between}
-#fin h2{max-width:13em;margin:0}
-#fin p{margin:0;max-width:26em}
-.bouton{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:var(--craie);color:#2a1518;text-decoration:none;font-weight:600}
-.bouton:hover{background:#fff}
-.note{position:relative;z-index:2;margin:0;padding:14px max(7vw,20px) 20px;font-size:14px;color:var(--doux)}
+.ligne{display:flex;flex-wrap:wrap;gap:10px}
+#fiche button{background:none;color:var(--craie);box-shadow:inset 0 0 0 1.5px #f3e3d38c}
+#fiche button:hover{background:#f3e3d31f}
+.note{position:absolute;left:0;bottom:0;margin:0;padding:14px max(4vw,20px) 18px;font-size:14px;color:var(--doux)}
 .sans-webgl #scene,.sans-webgl #cordon,.sans-webgl #invite{display:none}
-@media(max-width:720px){
-  nav a:not(:last-child){display:none}
-  section{align-items:flex-end;padding-bottom:11vh}
-  .fiche.d{margin-left:0}
-  .fiche{max-width:none}
-  #fin>div{flex-wrap:wrap}
+@media(max-width:760px){
+  header{padding-block:20px}
+  .piece span{font-size:13.5px}
+  #fin{padding-bottom:11vh}#fin>div{width:auto}
+  #fiche{left:20px;right:20px;top:auto;bottom:24px;width:auto;translate:0 18px}#fiche.la{translate:0 0}
+  #fiche h2{font-size:30px}#fiche p{margin-bottom:.7em}dl{margin-bottom:1.1em}
+  .note{font-size:13px}
 }
 </style>
 </head>
-<body>
-<header><b><a href="#haut">Xan</a></b><nav><a href="#lampes">Les lampes</a><a href="#fin">Écrire</a></nav></header>
+<body class="eteint">
+<header><b><a href="#haut">Xan</a></b><nav><a href="#mur">Les pièces</a><a href="#fin">Écrire</a></nav></header>
 <canvas id="scene" aria-hidden="true"></canvas>
-<button id="cordon" aria-label="Tirer le cordon pour allumer ou éteindre la lampe" aria-pressed="false"></button>
+<button id="cordon" aria-label="Tirer le cordon pour allumer ou éteindre" aria-pressed="false"></button>
 <div id="invite">Tirez le cordon</div>
-<main id="haut">
-  <section><h1 class="vh">Xan Ducasse, tourneur sur bois</h1></section>
-  <section id="lampes"><div class="fiche d"><h2>Trois dixièmes de moins et la lumière passe.</h2><p>L’abat-jour est tourné d’une seule pièce, puis creusé jusqu’à ce que la paroi laisse deviner l’ampoule. Les traits sombres sont ceux de l’arbre.</p><dl><dt>Bois</dt><dd>Peuplier</dd><dt>Diamètre</dt><dd>27 cm</dd><dt>Paroi</dt><dd>3 mm</dd></dl></div></section>
-  <section><div class="fiche"><h2>Le nœud est resté.</h2><p>Une branche partait d’ici. En séchant, son cœur est tombé. On pouvait jeter le bois ou garder la fenêtre.</p><dl><dt>Bois</dt><dd>Frêne</dd><dt>Diamètre</dt><dd>26 cm</dd><dt>Paroi</dt><dd>3,5 mm</dd></dl></div></section>
-  <section><div class="fiche d"><h2>Au-dessus d’une table, il en faut un large.</h2><p>Plus le diamètre grandit, plus le bois bouge en séchant. Celui-ci a attendu avant sa dernière passe.</p><dl><dt>Bois</dt><dd>Olivier</dd><dt>Diamètre</dt><dd>39 cm</dd><dt>Paroi</dt><dd>4 mm</dd></dl></div></section>
-  <section id="fin"><div><h2>Aucune ne ressemble à la suivante.</h2><p>Une idée de lampe, un arbre tombé au jardin, une question&nbsp;? <br><br><a class="bouton" href="mailto:bonjour@exemple.fr">Écrire à l’atelier</a></p></div></section>
+<main>
+  <section id="haut"><h1 class="vh">Xan Ducasse, tourneur sur bois</h1></section>
+  <section id="mur" aria-label="Les pièces"><div id="noms"></div></section>
+  <section id="fin"><div><h2>Éteignez en partant.</h2><p>Une idée de lampe, un arbre tombé au jardin, une question&nbsp;? Il vous répondra.</p><a class="bouton" href="mailto:bonjour@exemple.fr">Écrire à l’atelier</a></div></section>
+  <p class="note">Démo : pièces, dimensions et textes d’exemple, en attendant les vrais.</p>
 </main>
-<p class="note">Démo : pièces, dimensions et textes d’exemple, en attendant les vrais.</p>
+<aside id="fiche" aria-label="La pièce choisie"></aside>
 
 <script src="lib/passage.js"></script>
 <script src="lib/three.bundle.js"></script>
 <script src="lib/bois.js"></script>
+<script src="lib/pieces.js"></script>
+<script src="lib/main.js"></script>
 <script>
 {
-const T = THREE, { FORMES, materiau, tourner, theatre, studio, calme, borne, lisse, mel, vers } = BOIS;
+const T = THREE, { FORMES, materiau, tourner, theatre, studio, monter, planche, repartir, parId, calme, borne, lisse, mel, vers } = BOIS;
 const $ = s => document.querySelector(s);
-const th = theatre($('#scene'), { fond: '#120c10', expo: 1.05, bloom: [.34, .7, .82] });
-const { scene, cam, renderer } = th;
-scene.environment = studio(renderer, '#1b1a26', [['#8fa4d8', 5, [-9, 5, 6], [5, 9]], ['#46324a', 2, [8, 2, 5], [6, 6]]]);
+const th = theatre($('#scene'), { fond: '#120c10', expo: 1.05, bloom: [.3, .7, .86], ombres: true, dprMax: 1.6 });
+const { scene, cam, renderer } = th, FOV = 26, TG = Math.tan(FOV * Math.PI / 360); cam.fov = FOV;
+const nuitEnv = studio(renderer, '#15141f', [['#8fa4d8', 5, [-9, 5, 6], [5, 9]], ['#46324a', 2, [8, 2, 5], [6, 6]]]);
+const mainEnv = studio(renderer, '#2a1512', [['#ffdcae', 9, [-6, 6, 6], [6, 6]], ['#ff9a55', 2.6, [8, 0, 3], [4, 9]], ['#7f93d0', 2.2, [3, 3, -9], [9, 5]]]);
+scene.environment = nuitEnv;
 
-/* --- Les lampes --- */
-const MUR = -2.3, N = 5;
-const defs = [
-  { f: 'goutte',  b: 'peuplier', o: { axe: [1, .12, .2], moelle: [.5, 0, 1.9], graine: 3.1, noeudsA: [[.66, .74, 1.05, .15, 0], [-.75, 1.42, .5, .13, 0]], freq: 9, contraste: .7, stries: .95, transpa: .62 }, x: 0, h: .35 },
-  { f: 'cloche',  b: 'peuplier', o: { axe: [.9, .1, .5], moelle: [1.4, 0, .8], graine: 8.4, noeudsA: [[-.5, .75, 1.05, .24, 0]], contraste: .7, stries: 1.0, transpa: .66 }, x: 9, h: .1 },
-  { f: 'cone',    b: 'frene',    o: { axe: [1, 0, .1], moelle: [.4, 0, -1.7], graine: 5.7, freq: 10, stries: .5, noeudsA: [[.42, .82, 1.02, .4, .56]], transpa: .68, side: T.DoubleSide }, x: 18, h: .2 },
-  { f: 'dome',    b: 'olivier',  o: { axe: [1, .05, .3], moelle: [.2, 0, 1.2], graine: 2.2, noeuds: [[1.1, -1.4, .2, 0]], transpa: 1.05 }, x: 27, h: .3 },
-  { f: 'lanterne',b: 'cerisier', o: { axe: [.1, 1, .05], moelle: [.9, 0, .5], graine: 6.1, freq: 13, contraste: .8, transpa: .8 }, x: 36, h: 0 },
-];
-const noir = new T.MeshStandardMaterial({ color: '#17120f', roughness: .55 });
-const laiton = new T.MeshStandardMaterial({ color: '#b58a4a', roughness: .32, metalness: 1 });
-const lampes = defs.map((d, i) => {
-  const F = FORMES[d.f], g = tourner(F, { q: .9, tours: 128 }), H = g.userData.haut;
-  const pivot = new T.Group(), corps = new T.Group(); pivot.add(corps); scene.add(pivot);
-  const m = materiau(d.b, { ...d.o, relief: .8 });
-  const abat = new T.Mesh(g, m); corps.add(abat); corps.position.y = -H; 
-  const by = H * .5, amp = new T.MeshBasicMaterial({ color: '#000' });
-  m.userData.u.uAmpoule.value.set(0, by, 0);
-  const boule = new T.Mesh(new T.SphereGeometry(.22, 24, 16), amp); boule.position.y = by; boule.scale.y = 1.15; corps.add(boule);
-  const douille = new T.Mesh(new T.CylinderGeometry(.13, .15, H * .5 - .2, 20), noir); douille.position.y = by + H * .25 + .06; corps.add(douille);
-  const bague = new T.Mesh(new T.CylinderGeometry(.075, .15, .16, 24), laiton); bague.position.y = H + .07; corps.add(bague);
-  const fil = new T.Mesh(new T.CylinderGeometry(.026, .026, 24, 8), noir); fil.position.y = H + 12; corps.add(fil);
-  return { pivot, corps, abat, u: m.userData.u, m, amp, H, by, F, x: d.x, h: d.h, on: 0, cible: 0, a: 0, va: 0, b: 0, vb: 0, vis: new T.Vector3() };
-});
+/* ---------- L'étagère : quatre tablettes maçonnées, du même enduit que le mur ---------- */
+const EP = .44, PROF = 2.4, NP = 12;
+const LOTS = [['champignon', 'ecorce', 'soliflore', 'toupies'], ['vase', 'moulins', 'bol', 'lanterne'], ['plat', 'noeud', 'boite', 'bougeoirs'], ['chevet', 'cepes', 'galet', 'coupe']];
+const PAIRES = [['champignon', 'soliflore'], ['ecorce', 'toupies'], ['lanterne', 'vase'], ['moulins', 'bol'], ['noeud', 'boite'], ['plat', 'bougeoirs'], ['chevet', 'cepes'], ['galet', 'coupe']]; // téléphone
+const pieces = LOTS.flat().map(id => monter(parId[id], { env: nuitEnv, envMain: mainEnv })); pieces.forEach(p => scene.add(p.g));
+const deId = id => pieces.find(p => p.id === id);
 
-/* --- Le mur : la lumière des lampes y est calculée directement --- */
 const texte = document.createElement('canvas'), tx = new T.CanvasTexture(texte); tx.anisotropy = 8; tx.colorSpace = T.NoColorSpace;
-const uMur = {
-  uB: { value: lampes.map(() => new T.Vector3()) }, uA: { value: lampes.map(() => new T.Vector3(0, -1, 0)) },
-  uI: { value: lampes.map(() => 0) }, uO: { value: lampes.map(() => .5) }, uTx: { value: tx }, uTb: { value: new T.Vector4(0, 0, 1, 1) }, uT: { value: 0 }, uFen: { value: 1 }, uFp: { value: new T.Vector2(0, 1) },
+const U = { uTx: { value: tx }, uTb: { value: new T.Vector4(0, 5, 7, 4) }, uFen: { value: 1 }, uFp: { value: new T.Vector3(0, 4, 1) }, uFeu: { value: 0 }, uPl: { value: Array.from({ length: NP }, () => new T.Vector3(0, 999, 0)) }, uT: { value: 0 } };
+const enduit = new T.MeshStandardMaterial({ roughness: .96, envMap: nuitEnv, shadowSide: T.FrontSide });
+enduit.onBeforeCompile = sh => {
+  Object.assign(sh.uniforms, U);
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW,vNw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vNw=normal;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+    varying vec3 vW,vNw; uniform sampler2D uTx; uniform vec4 uTb; uniform vec3 uFp,uPl[${NP}]; uniform float uFen,uFeu,uT;
+    float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+    float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+    float crepi(vec2 p){return n2(p*1.1+n2(p*2.)*1.4)*.5+n2(p*vec2(5.,3.2))*.22+n2(p*vec2(17.,13.))*.07+n2(p*61.)*.018;}
+    float cr,titre; vec2 pc;`)
+  .replace('#include <color_fragment>', `
+    pc=abs(vNw.y)>.7?vec2(vW.x,vW.z+vW.y*3.):abs(vNw.x)>.7?vW.zy+7.:vW.xy; cr=crepi(pc);
+    diffuseColor.rgb=mix(vec3(.40,.125,.135),vec3(.50,.19,.175),smoothstep(.25,.62,cr));
+    vec2 q=(vW.xy-uTb.xy)/uTb.zw+.5, bq=smoothstep(vec2(0.),vec2(.006),q)*smoothstep(vec2(0.),vec2(.006),1.-q);
+    titre=vW.z<.01?texture2D(uTx,clamp(q,0.,1.)).r*bq.x*bq.y*(1.-.4*smoothstep(.36,.62,cr+.12*n2(vW.xy*23.))):0.;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.86,.72),titre*.95);
+    float oc=1.; if(vW.z<.01) for(int i=0;i<${NP};i++){ float dy=uPl[i].y-vW.y,dx=max(abs(vW.x-uPl[i].x)-uPl[i].z,0.),k=exp(-dx*3.); oc*=1.-k*(dy>0.?.42*exp(-max(dy-${EP},0.)*1.5):.3*exp(dy*3.2)); }
+    diffuseColor.rgb*=oc;`)
+  .replace('#include <normal_fragment_maps>', `{ float e=.012; vec2 g=vec2(crepi(pc+vec2(e,0.))-cr,crepi(pc+vec2(0.,e))-cr)/e*(vW.z<.01?.115:.07);
+    normal=normalize(normal-(abs(vNw.y)>.7?vec3(g.x,0.,g.y):abs(vNw.x)>.7?vec3(0.,g.y,g.x):vec3(g,0.))); }`)
+  .replace('#include <emissivemap_fragment>', `
+    if(vW.z<.01){ vec2 pf=(vW.xy-uFp.xy)/uFp.z; vec2 f=vec2(pf.x+pf.y*.42+.7,pf.y-.4+pf.x*.09),g=abs(f)-vec2(2.7,2.2);
+      float car=smoothstep(.5,-.28,max(g.x,g.y))*smoothstep(.05,.24,abs(f.x))*smoothstep(.05,.24,abs(f.y+.2));
+      totalEmissiveRadiance+=diffuseColor.rgb*vec3(.30,.36,.60)*car*.62*uFen; }
+    totalEmissiveRadiance+=vec3(1.,.74,.5)*titre*.10*uFeu;`)
+  .replace('#include <opaque_fragment>', `outgoingLight=max(outgoingLight+(h2(gl_FragCoord.xy+fract(uT)*91.)-.5)*.0045,0.);
+    #include <opaque_fragment>`);
 };
-const mur = new T.Mesh(new T.PlaneGeometry(180, 60), new T.ShaderMaterial({ uniforms: uMur,
-  vertexShader: `varying vec3 vW; void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-  fragmentShader: `varying vec3 vW; uniform vec3 uB[${N}],uA[${N}]; uniform float uI[${N}],uO[${N}],uT,uFen; uniform vec2 uFp; uniform sampler2D uTx; uniform vec4 uTb;
-  float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-  float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
-  float crepi(vec2 p){float a=n2(p*1.1+n2(p*2.)*1.4)*.5+n2(p*vec2(5.,3.2))*.22+n2(p*vec2(17.,13.))*.07+n2(p*61.)*.018;return a;}
-  void main(){
-    vec2 p=vW.xy; float e=.012; float c=crepi(p);
-    vec3 n=normalize(vec3(-(crepi(p+vec2(e,0))-c)/e*.115,-(crepi(p+vec2(0,e))-c)/e*.115,1.));
-    vec3 E=vec3(0.);
-    for(int i=0;i<${N};i++){ if(uI[i]<=.001) continue;
-      vec3 L=uB[i]-vW; float d2=dot(L,L); vec3 l=L/sqrt(d2); float cw=max(dot(l,n),0.);
-      float ax=dot(-l,uA[i]);
-      float bas=smoothstep(uO[i]-.045,uO[i]+.075,ax);
-      float haut=smoothstep(.955,.99,-ax)*.35;
-      float ventre=1.-bas;
-      E+=uI[i]*cw/(d2+.6)*(vec3(1.,.72,.42)*(bas*9.+haut*5.)+vec3(1.,.5,.2)*ventre*4.2);
-      E+=uI[i]*vec3(1.,.5,.24)*.16/(1.+d2*.04)*(.7+.3*n.y);
-    }
-    vec3 mat=mix(vec3(.40,.125,.135),vec3(.50,.19,.175),smoothstep(.25,.62,c));
-    vec2 q=(p-uTb.xy)/uTb.zw+.5; vec2 bq=smoothstep(vec2(0.),vec2(.006),q)*smoothstep(vec2(0.),vec2(.006),1.-q);
-    float t=texture2D(uTx,clamp(q,0.,1.)).r*bq.x*bq.y*(1.-.4*smoothstep(.36,.62,c+.12*n2(p*23.)));
-    mat=mix(mat,vec3(1.45,1.22,1.0),t*.95); E+=vec3(1.,.74,.5)*t*.11*uI[0];
-    // reste de jour : une fenêtre à quatre carreaux, de travers sur le mur
-    vec2 pf=(p-vec2(uFp.x,0.))/uFp.y; vec2 f=vec2(pf.x+pf.y*.42+.7,pf.y-.4+pf.x*.09); vec2 g=abs(f)-vec2(2.7,2.2);
-    float car=smoothstep(.5,-.28,max(g.x,g.y)); car*=smoothstep(.05,.24,abs(f.x))*smoothstep(.05,.24,abs(f.y+.2));
-    vec3 jour=vec3(.105,.115,.185)*(.62+.5*n.x+.4*n.y)+vec3(.30,.36,.60)*car*.62*uFen;
-    vec3 col=mat*(E*1.55+jour);
-    col+=(h2(gl_FragCoord.xy+fract(uT)*91.)-.5)*.0045;
-    gl_FragColor=vec4(max(col,0.),1.);
-    #include <tonemapping_fragment>
-    #include <colorspace_fragment>
-  }` }));
-mur.position.z = MUR; scene.add(mur);
+const mur = new T.Mesh(new T.PlaneGeometry(260, 200), enduit); mur.position.y = -20; mur.receiveShadow = true; scene.add(mur);
+const tablettes = Array.from({ length: NP }, () => { const m = new T.Mesh(new T.BufferGeometry(), enduit); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; });
 
 function peindre(portrait) {
-  const L = ['Xan', 'Ducasse'];
-  const W = texte.width = portrait ? 1024 : 2048, H = texte.height = portrait ? 560 : 1120, c = texte.getContext('2d');
+  const L = ['Xan', 'Ducasse'], W = texte.width = portrait ? 1024 : 2048, H = texte.height = portrait ? 560 : 1120, c = texte.getContext('2d');
   c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
   let s = 600; c.font = `${s}px "Young Serif"`; s *= W * .99 / Math.max(...L.map(l => c.measureText(l).width)); c.font = `${s}px "Young Serif"`;
-  L.forEach((l, i) => c.fillText(l, 0, H / 2 + s * (.33 + (i - (L.length - 1) / 2) * .98)));
-  tx.dispose(); tx.needsUpdate = true;
+  L.forEach((l, i) => c.fillText(l, 0, H / 2 + s * (.33 + (i - .5) * .98))); tx.dispose(); tx.needsUpdate = true;
 }
 
-/* --- Le cordon : un ressort que l'on tire --- */
+/* ---------- La lampe et son cordon ---------- */
+const lampe = monter(parId.goutte, { env: nuitEnv, q: .9, tours: 128 }); lampe.g.traverse(o => o.castShadow = false); scene.add(lampe.g);
+const HL = 2.42, BY = HL * .45, feu = lampe.lampe.pt; feu.decay = 99; feu.distance = 99; feu.castShadow = true;
+Object.assign(feu.shadow, { radius: 2.4, bias: -.002, normalBias: .05, intensity: .84 }); feu.shadow.mapSize.set(1024, 1024); feu.shadow.camera.near = .4; feu.shadow.camera.far = 22;
+const braise = new T.HemisphereLight('#ff9a6a', '#c2563c', 0); scene.add(braise);
 const tige = new T.Mesh(new T.CylinderGeometry(.012, .012, 1, 6), new T.MeshStandardMaterial({ color: '#d9c2a5', roughness: .8 }));
-const perle = new T.Mesh(tourner({ ...FORMES.boule, ext: FORMES.boule.ext.map(p => [p[0] * 1.05, p[1] * 1.25, p[2]]) }, { q: .4, tours: 40 }), materiau('buis', { axe: [0, 1, 0], graine: 4 }));
-scene.add(tige, perle);
-const P = { x: 0, y: 0, vx: 0, vy: 0, tenu: false, sx: 0, sy: 0, tire: 0 };
-const bouton = $('#cordon'), invite = $('#invite'), v3 = new T.Vector3();
-let allume = false, touche = false;
-let quand = -9, essaye = false; // quand : heure du dernier geste ; essaye : cordon déjà utilisé devant toutes les lampes
-const bascule = v => { const avant = allume; allume = v ?? !allume; if (avant !== allume) quand = th.t; if (ou > 3.8) essaye = true; bouton.setAttribute('aria-pressed', allume); };
-bouton.addEventListener('pointerdown', e => { P.tenu = true; P.sx = e.clientX; P.sy = e.clientY; P.max = 0; bouton.setPointerCapture(e.pointerId); });
-bouton.addEventListener('pointermove', e => { if (!P.tenu) return; const k = parPixel(); P.dx = (e.clientX - P.sx) * k; P.dy = -(e.clientY - P.sy) * k; P.max = Math.max(P.max, -P.dy); });
-const lache = () => { if (!P.tenu) return; P.tenu = false; touche = true; const L = lampes[0]; if (P.max > .28) { bascule(); L.va += -(P.dx || 0) * .55; } else { P.vy = -9; bascule(); L.va += .12; } P.dx = P.dy = 0; };
-bouton.addEventListener('pointerup', lache); bouton.addEventListener('pointercancel', lache);
-bouton.addEventListener('click', e => { if (e.detail === 0) { touche = true; P.vy = -9; bascule(); } });
-const parPixel = () => 2 * cam.position.z * Math.tan(cam.fov * Math.PI / 360) / th.h;
+const perle = new T.Mesh(tourner({ ...FORMES.boule, ext: FORMES.boule.ext.map(p => [p[0] * 1.15, p[1] * 1.35, p[2]]) }, { q: .4, tours: 40 }), materiau('buis', { graine: 4 })); scene.add(tige, perle);
+const Lp = { x: 0, y: 0, z: 0, a: .05, va: 0, on: 0 }, P = { x: 0, y: 0, vx: 0, vy: 0, dx: 0, dy: 0, tenu: false, max: 0 };
+const bouton = $('#cordon'), invite = $('#invite'), v3 = new T.Vector3(), v4 = new T.Vector3();
+let allume = false, touche = false, quand = -9, essaye = false, f4 = 0;
+const bascule = v => { const a = allume; allume = v ?? !allume; if (a === allume) return; quand = th.t; if (f4 > .6) essaye = true; bouton.setAttribute('aria-pressed', allume); };
+const parPixel = () => 2 * Math.max(cam.position.z - Lp.z, 1) * TG / th.h;
+bouton.onpointerdown = e => { P.tenu = true; P.sx = e.clientX; P.sy = e.clientY; P.max = P.dx = P.dy = 0; bouton.setPointerCapture(e.pointerId); };
+bouton.onpointermove = e => { if (!P.tenu) return; const k = parPixel(); P.dx = (e.clientX - P.sx) * k; P.dy = -(e.clientY - P.sy) * k; P.max = Math.max(P.max, -P.dy); };
+bouton.onpointerup = bouton.onpointercancel = () => { if (!P.tenu) return; P.tenu = false; touche = true; if (P.max > .28) Lp.va -= P.dx * .55; else { P.vy = -9; Lp.va += .12; } bascule(); P.dx = P.dy = 0; };
+bouton.onclick = e => { if (e.detail === 0) { touche = true; P.vy = -9; bascule(); } };
+const S = { x: 0, y: 0, vx: 0, px: null }; addEventListener('pointermove', e => { if (S.px !== null) S.vx += e.clientX - S.px; S.px = e.clientX; S.x = e.clientX / innerWidth * 2 - 1; S.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
-/* --- La souris fait bouger l'air --- */
-const S = { x: 0, y: 0, vx: 0 };
-addEventListener('pointermove', e => { S.vx += (e.clientX - S.px || 0); S.px = e.clientX; S.x = e.clientX / innerWidth * 2 - 1; S.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-
-/* --- Le défilement passe de lampe en lampe --- */
-const sec = [...document.querySelectorAll('section')]; let ou = 0, port = false;
-const cible = () => { // position continue 0…4 d'après le centre des sections
-  const y = scrollY + innerHeight / 2; const c = sec.map(s => s.offsetTop + s.offsetHeight / 2); c[0] = innerHeight / 2; c[4] = sec[4].offsetTop + sec[4].offsetHeight - innerHeight / 2;
-  for (let i = 0; i < 4; i++) if (y < c[i + 1]) return i + borne((y - c[i]) / (c[i + 1] - c[i]));
-  return 4;
-};
-th.surTaille.push(() => { const p = th.w / th.h < .8; if (p !== port || !texte.dataset) { port = p; peindre(p); } port = p; });
-const pal = x => { const i = Math.floor(x), f = x - i; return i + lisse(.18, .82, f); };
-
-const ens = (i, a) => { // composition finale, toutes ensemble
-  const L = Math.min(a, 1.9), P0 = a < .8 ? [[1.9, 2.9], [-1.95, 5.1], [-1.75, 1.9], [2.1, 6.0, -.9], [-.2, 4.2, 1.5]] : [[-6.6 * L / 1.6, 1.5], [-3.1 * L / 1.6, -.4], [.2, 1.9], [3.8 * L / 1.6, .1], [7.1 * L / 1.6, 1.4]];
-  return P0[i];
-};
-let bouge = 0, clign = calme ? 9 : 0;
-th.surImage.push((dt, t) => {
-  ou = vers(ou, cible(), calme ? 60 : 5, dt); const o = pal(ou), a = cam.aspect;
-  if (scrollY > innerHeight * .45 && !touche) { touche = true; bascule(true); }
-  const f4 = lisse(3.05, 4, ou);                       // 1 = vue d'ensemble
-  const dist0 = port ? 13.5 : 11.2, dist = mel(dist0, port ? 28 : 20.5, f4);
-  // décalage pour laisser la place au texte
-  const i = Math.min(Math.floor(o), 3), f = o - i, dec = [port ? 0 : -.235, port ? 0 : .19, port ? 0 : -.2, port ? 0 : .19, 0];
-  const larg = 2 * dist0 * Math.tan(cam.fov * Math.PI / 360) * a;
-  const cx = mel(mel(lampes[i].x, lampes[i + 1].x, f) + mel(dec[i], dec[i + 1], f) * larg, 0, 0);
-  const camX = mel(cx, 18, f4);
-  cam.position.set(camX + (port ? 0 : S.x * .22), (port ? mel(o > .5 ? -1.0 : 0, 0, f4) : 0) - S.y * .1, dist);
-  cam.lookAt(camX, cam.position.y * .9, 0);
-
-  clign += dt;
-  const hoquet = !touche && !allume ? (clign > 1.25 && clign < 1.33 ? .5 : clign > 1.42 && clign < 1.47 ? .28 : clign > 2.0 && clign < 2.05 ? .4 : 0) : 0;
-  bouge = vers(bouge, borne(S.vx / 60, -1, 1), 8, dt); S.vx *= Math.exp(-9 * dt);
-  lampes.forEach((L, k) => {
-    const pres = 1 - lisse(.35, 1.0, Math.abs(o - k)), feu = t - quand > k * .13 * f4 ? allume : !allume, but = feu ? Math.max(pres, f4) : 0;
-    L.cible = k === 0 && !allume ? hoquet : but;
-    L.on = vers(L.on, L.cible, L.cible > L.on ? (hoquet ? 60 : 7) : 9, dt);
-    // balancier
-    if (!calme) { L.va += (-L.a * 5.2 - L.va * .55 + bouge * .5 * pres + Math.sin(t * .7 + k * 2) * .012) * dt; L.a += L.va * dt; }
-    const [ex, ey, ez = 0] = ens(k, a), hy = L.H / 2 + L.h - .15;
-    const lon = 9; // longueur du fil : pivot haut
-    const x = mel(L.x, 18 + ex, f4), y = mel(hy + (port && k === 0 ? -.75 * (1 - lisse(0, .8, o)) : 0), ey + L.H / 2, f4);
-    L.pivot.position.set(x + Math.sin(L.a) * lon * -0, y + lon, ez * f4); L.corps.position.y = -L.H - lon; L.pivot.rotation.z = L.a * .5;
-    L.pivot.updateMatrixWorld(true);
-    L.u.uAllume.value = L.on; L.amp.color.setRGB(9 * L.on + .16, 6.2 * L.on + .14, 3.2 * L.on + .12);
-    const B = uMur.uB.value[k]; B.set(0, L.by, 0).applyMatrix4(L.abat.matrixWorld);
-    uMur.uA.value[k].set(0, -1, 0).transformDirection(L.corps.matrixWorld);
-    uMur.uI.value[k] = L.on * (port ? 1 - .5 * f4 : 1); const r = L.F.ext[0][0]; uMur.uO.value[k] = L.by / Math.hypot(L.by, r);
-  });
-  scene.environmentIntensity = mel(1, .25, Math.max(lampes[0].on, allume ? 1 : 0));
-  uMur.uT.value = t; uMur.uFp.value.set(f4 > .5 ? 18 : 0, f4 > .5 ? (port ? 1.5 : 1.9) : 1);
-  uMur.uFen.value = Math.abs(1 - 2 * f4) * (1 - .85 * lampes[0].on) * (allume ? .4 * (1 - f4) : 1);
-  // titre peint sur le mur, à l'échelle de l'écran
-  const vis = 2 * (dist0 - MUR) * Math.tan(cam.fov * Math.PI / 360), w = vis * a * (port ? .86 : .5), hh = w * texte.height / texte.width;
-  uMur.uTb.value.set(lampes[0].x + (port ? 0 : dec[0] * larg - vis * a * .187), port ? 2.75 : .12, w, hh);
-
-  // cordon
-  const L0 = lampes[0]; v3.set(.16, L0.by - .35, .2).applyMatrix4(L0.corps.matrixWorld);
-  const long = L0.by + (port ? .8 : .95), rx = v3.x, ry = v3.y - long;
-  if (!P.y) { P.x = rx; P.y = ry; }
-  if (P.tenu) { const bx = rx + borne(P.dx || 0, -2.4, 2.4), by = ry + borne(P.dy || 0, -1.15, .5); P.x = vers(P.x, bx, 26, dt); P.y = vers(P.y, by, 26, dt); P.vx = P.vy = 0; L0.va += (P.x - rx) * -.35 * dt; }
-  else { P.vx += ((rx - P.x) * 60 - P.vx * 3.4) * dt; P.vy += ((ry - P.y) * 260 - P.vy * 11) * dt; P.x += P.vx * dt; P.y += P.vy * dt; }
-  perle.position.set(P.x, P.y - .3, v3.z);
-  const dx = v3.x - P.x, dy = v3.y - P.y, l = Math.hypot(dx, dy); tige.position.set((v3.x + P.x) / 2, (v3.y + P.y) / 2, v3.z); tige.scale.y = l; tige.rotation.z = -Math.atan2(dx, dy);
-  perle.rotation.z = tige.rotation.z * .7;
-  v3.copy(perle.position); v3.y += .15; v3.project(cam);
-  const px = (v3.x + 1) / 2 * th.w, py = (1 - v3.y) / 2 * th.h;
-  bouton.style.transform = `translate(${px}px,${py}px)`; const ensemble = ou > 3.85; bouton.style.visibility = ou > .6 && !ensemble ? 'hidden' : 'visible';
-  invite.style.transform = ensemble ? `translate(${px}px,${py + 34}px) translateX(-50%)` : `translate(${px + 34}px,${py - 14}px)`; invite.classList.toggle('off', ensemble ? essaye : touche || clign < .5 || ou > .3);
+/* ---------- Mise en place ---------- */
+const G = {};
+th.surTaille.push(() => {
+  const a = th.w / th.h, port = a < .8, neuf = G.port !== port; Object.assign(G, { a, port });
+  G.ec = port ? 4.9 : 5.3; G.L = port ? 6.3 : 15.4;
+  G.h0 = port ? 6.9 / a : Math.max(8.6, 12.8 / a); G.h1 = port ? 6.9 / a : Math.max(9.8, 15 / a);
+  G.rangs = (port ? PAIRES : LOTS).map(l => l.map(deId)); G.n = G.rangs.length;
+  G.rangs.forEach((r, i) => { const y = -i * G.ec, w = port ? 3.05 : i ? 7.1 : Math.min(G.h0 * a / 2 - .5, 7.1); repartir(r, -w, w); r.forEach(p => p.y = y); });
+  tablettes.forEach((m, i) => { m.visible = i < G.n; U.uPl.value[i].set(0, i < G.n ? -i * G.ec : 999, G.L / 2); if (!m.visible) return; m.geometry.dispose(); m.geometry = planche(G.L, EP, PROF, .13, 6); m.position.set(0, -i * G.ec, 0); });
+  G.y0 = port ? G.h0 / 2 - 2.3 : G.h0 / 2 - 1.15; G.y1 = -(G.n - 1) * G.ec + (port ? 2.6 : 1.9);
+  G.tour = (G.y0 - G.y1) / (G.h1 * .6); $('#mur').style.height = (G.tour - 1 + .9) * 100 + 'vh';
+  const hTot = (G.n - 1) * G.ec + 8; G.h2 = port ? 36 : Math.max(hTot * 1.12, 34 / a); G.yF = port ? G.y1 - 1.5 : 7.3 - hTot / 2; G.xF = port ? 0 : -(G.h2 * a / 2 - G.L / 2 - G.h2 * a * .07);
+  const W = G.h0 * a, w = port ? W * .84 : Math.min(W * .53, 7.4), h = w * (port ? 560 / 1024 : 1120 / 2048); G.xL = port ? W * .16 : W * .27;
+  U.uTb.value.set(port ? 0 : -W / 2 + W * .062 + w / 2, port ? G.y0 + G.h0 * .285 : G.y0 + G.h0 * .175, w * 1.06, h * 1.06);
+  if (neuf && fontes) peindre(port);
 });
-addEventListener('keydown', e => { if (e.key === 'l') bascule(); });
-document.fonts.load('100px "Young Serif"').then(() => { th.taille(); peindre(port); th.demarre(); });
-window.__demo = { bascule: v => { touche = true; bascule(v); }, th, lampes };
+let fontes = false;
+
+const M = BOIS.mains(th, { pieces, zone: '#noms', fiche: '#fiche', prof: PROF, ep: EP, recul: 9.5, part: .6,
+  enPrise: p => { if (p && !allume) { touche = true; bascule(true); } },
+  nomCache: p => { if (!p.ecran || !G.lpx) return false; const [x, y, u] = p.ecran; return Math.abs(x - G.lpx[0]) < G.lpx[2] + 34 && y + u > G.lpx[1] && y < G.lpx[3]; } });
+M.montrer = p => { const s = borne((G.y0 - (p.y + 2)) / (G.y0 - G.y1)) * G.tour; scrollTo({ top: s * innerHeight, behavior: calme ? 'auto' : 'smooth' }); };
+const voile = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshBasicMaterial({ color: '#1c0b0e', transparent: true, opacity: 0, depthWrite: false })); scene.add(voile);
+
+let s = scrollY / innerHeight, clign = calme ? 9 : 0, bouge = 0, sAvant = s;
+const xs = i => i <= 0 ? G.xL : (i % 2 ? -1 : 1) * (G.port ? 1.35 : 2.9);
+th.surImage.push((dt, t) => {
+  s = vers(s, scrollY / innerHeight, calme ? 60 : 5.5, dt);
+  if (scrollY > innerHeight * .3 && !touche) { touche = true; bascule(true); }
+  const u = borne(s / G.tour); f4 = lisse(0, 1, borne((s - G.tour) / 1.15));
+  const vh = Math.exp(mel(Math.log(mel(G.h0, G.h1, lisse(0, .8, s))), Math.log(G.h2), f4)), yT = mel(G.y0, G.y1, u), camY = mel(yT, G.yF, f4), camX = G.xF * f4, dist = vh / 2 / TG;
+  cam.position.set(camX + (G.port ? 0 : S.x * .3), camY - S.y * .14, PROF + dist); cam.lookAt(camX, camY, 0); cam.userData.demiH = vh / 2; cam.updateMatrixWorld();
+
+  // la lampe descend avec le regard, un peu en retard, et se balance d'un côté à l'autre
+  const r = (G.y0 - yT) / G.ec, i = Math.floor(r), xT = mel(xs(i), xs(i + 1), lisse(.1, .9, r - i));
+  const dF = G.port ? 26 : 17, hF = 2 * dF * TG, wF = hF * G.a;
+  const bx = mel(xT, camX - (G.port ? -.24 : .3) * wF, f4), by = mel(yT + (G.port ? G.h0 * -.02 : mel(G.h0 * .075, .9, lisse(0, .8, s))), camY + hF * (G.port ? .1 : .09), f4), bz = mel(4, cam.position.z - dF, f4 * f4);
+  if (!Lp.y) { Lp.x = bx; Lp.y = by; }
+  Lp.y = vers(Lp.y, by, calme ? 60 : 4.5, dt); Lp.x = vers(Lp.x, bx, calme ? 60 : 3, dt); Lp.z = bz;
+  clign += dt; const hoquet = !touche && !allume ? (clign > 1.25 && clign < 1.33 ? .5 : clign > 1.42 && clign < 1.47 ? .28 : clign > 2.0 && clign < 2.05 ? .4 : 0) : 0;
+  Lp.on = vers(Lp.on, allume ? 1 : hoquet, allume ? 7 : hoquet ? 60 : 9, dt);
+  bouge = vers(bouge, borne(S.vx / 60, -1, 1), 8, dt); S.vx *= Math.exp(-9 * dt);
+  if (!calme) { Lp.va += (-Lp.a * 5.2 - Lp.va * .6 + bouge * .5 + (Lp.x - bx) * .22 + (s - sAvant) / Math.max(dt, .004) * .05 + Math.sin(t * .7) * .02) * dt; Lp.a = borne(Lp.a + Lp.va * dt, -.5, .5); } sAvant = s;
+  lampe.g.position.set(Lp.x + Math.sin(Lp.a * .5) * 1.2, Lp.y, Lp.z); lampe.g.rotation.z = Lp.a * .5; lampe.allumer(Lp.on); feu.intensity = Lp.on * 125; braise.intensity = mel(.55, .3, f4) * (allume ? Lp.on : 0);
+  feu.shadow.autoUpdate = f4 < .9;
+
+  // les lampes de l'étagère prennent quand elle arrive à leur hauteur ; à la fin, tout s'éteint l'une après l'autre
+  let k = 0; const force = mel(.62, .2, Lp.on);
+  for (const p of pieces) {
+    const L = p.lampe; p.g.visible = !p.loin || p.et.l > 0;
+    if (L) { k++; const feuOn = t - quand > (f4 > .4 ? k * .24 : 0) ? allume : !allume, la = feuOn && (p.y === 0 ? t - quand > .45 : Lp.y < p.y + 3.6 || f4 > .05) || M.prise === p; p.allumer(vers(L.on, la ? 1 : 0, la ? 5 : 9, dt)); L.pt.intensity = L.on * 34 * (1 - p.et.l); }
+    p.reflet(p.et.l, force);
+  }
+  enduit.envMapIntensity = mel(.62, .3, Math.max(Lp.on, allume ? f4 : 0)); U.uFeu.value = Lp.on; U.uT.value = t;
+  U.uFen.value = (1 - .9 * Lp.on) * (1 - lisse(.2, 1, s)) + f4 * (allume ? .35 : .85); f4 > .02 ? U.uFp.value.set(G.xF * (G.port ? 1 : 1.35), G.yF + 1, G.h2 / 13) : U.uFp.value.set(G.port ? 0 : -1.5, G.y0 + .4, G.port ? .95 : 1.25);
+  M.image(dt); voile.position.set(cam.position.x, cam.position.y, cam.position.z - 11.6); voile.material.opacity = M.k * .93; voile.visible = M.k > .01;
+  const cl = document.body.classList; cl.toggle('eteint', !allume); cl.toggle('loin', f4 > .25); $('#fin>div').style.opacity = f4 > .5 && !M.prise ? 1 : 0; $('header').style.opacity = M.prise ? 0 : 1;
+
+  // cordon : un ressort
+  lampe.g.updateMatrixWorld(true); v3.set(.16, BY - .35, .2).applyMatrix4(lampe.g.matrixWorld); const long = BY + (G.port ? .55 : .75), rx = v3.x, ry = v3.y - long;
+  if (!P.y) { P.x = rx; P.y = ry; }
+  if (P.tenu) { P.x = vers(P.x, rx + borne(P.dx, -2.4, 2.4), 26, dt); P.y = vers(P.y, ry + borne(P.dy, -1.15, .5), 26, dt); P.vx = P.vy = 0; Lp.va += (P.x - rx) * -.35 * dt; }
+  else { P.vx += ((rx - P.x) * 60 - P.vx * 3.4) * dt; P.vy += ((ry - P.y) * 260 - P.vy * 11) * dt; P.x = borne(P.x + P.vx * dt, rx - 2.5, rx + 2.5); P.y = borne(P.y + P.vy * dt, ry - 1.2, ry + 1); }
+  perle.position.set(P.x, P.y - .32, v3.z); const dx = v3.x - P.x, dy = v3.y - P.y; tige.position.set((v3.x + P.x) / 2, (v3.y + P.y) / 2, v3.z); tige.scale.y = Math.hypot(dx, dy); tige.rotation.z = -Math.atan2(dx, dy); perle.rotation.z = tige.rotation.z * .7;
+  const e = parPixel(); v4.copy(perle.position); v4.y += .18; v4.project(cam); const px = (v4.x + 1) / 2 * th.w, py = (1 - v4.y) / 2 * th.h;
+  bouton.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`; bouton.style.visibility = M.prise ? 'hidden' : '';
+  const finale = f4 > .85; invite.textContent = finale ? (allume ? 'Le cordon est là' : 'Bonne nuit') : 'Tirez le cordon'; invite.style.transform = `translate(${(px + 30 + invite.offsetWidth > th.w - 12 ? px - 30 - invite.offsetWidth : px + 30).toFixed(1)}px,${(py - 14).toFixed(1)}px)`; invite.classList.toggle('off', M.prise || (finale ? essaye && allume : touche || clign < .5 || s > .3));
+  G.lpx = [(v3.set(Lp.x, Lp.y + 1, Lp.z).project(cam).x + 1) / 2 * th.w, py - 3.9 / e, 1.36 / e, py + .3 / e];
+});
+addEventListener('keydown', e => { if (e.key === 'l') { touche = true; bascule(); } });
+document.fonts.load('100px "Young Serif"').then(() => { fontes = true; th.taille(); peindre(G.port); th.demarre(); });
+window.__demo = { bascule: v => { touche = true; bascule(v); }, th, pieces, M, feu, enduit };
 }
 </script>
 </body>
