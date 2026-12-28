@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Démo 4 – L’étagère</title>
-<meta name="claude:search" content="Démo de site pour un tourneur sur bois : tout le mur bleu de l’atelier d’un seul regard, éclairé selon l’heure. Au défilement on s’approche et on longe les planches ; on prend une pièce en main, et le soir les lampes s’allument.">
+<meta name="claude:search" content="Démo de site pour un tourneur sur bois : tout le mur bleu de l’atelier d’un seul regard, de jour ou de nuit. Au défilement on s’approche et on longe les planches ; on prend une pièce en main, et la nuit les lampes s’allument.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Playwrite FR";src:url(lib/fonts/playwrite-fr-moderne-latin-400-normal.woff2) format("woff2");font-display:block}
@@ -16,7 +16,7 @@ body.nuit{color:#f3efe2}
 #scene{position:fixed;inset:var(--tete) 0 0;width:100%;height:calc(100% - var(--tete));opacity:0;transition:opacity .6s}
 .pret #scene{opacity:1}
 a{color:inherit;text-underline-offset:.25em}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--papier);outline-offset:3px;border-radius:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--papier);outline-offset:3px;border-radius:3px}
 header{position:fixed;z-index:9;inset:0 0 auto;height:var(--tete);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);background:var(--papier);color:var(--mine);font-weight:700;box-shadow:0 2px 18px #0b1a1c66}
 header nav{display:flex;align-items:center;gap:clamp(20px,2.4vw,36px);font-size:19px}
 header a{display:flex;align-items:center;min-height:44px;text-decoration:none}header a:hover{text-decoration:underline}header a:focus-visible{outline-color:var(--mine)}
@@ -26,6 +26,7 @@ header nav .ecrire{padding:0 20px;background:var(--mine);color:var(--papier);bor
 #noms{position:fixed;inset:var(--tete) 0 0;z-index:3;overflow:clip;pointer-events:none}
 .piece{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer}
 .piece span{display:none}
+.tirette{z-index:1;cursor:grab;touch-action:none}.tirette:active{cursor:grabbing}
 .piece:focus-visible{outline:3px solid var(--papier);outline-offset:2px;border-radius:4px}
 main{position:relative;z-index:2;pointer-events:none}
 #haut{height:100vh}
@@ -39,13 +40,14 @@ h2{margin:0;font:400 clamp(28px,3.3vw,52px)/1.55 var(--ecrit);text-wrap:balance}
 .bouton:hover,#fiche .demander:hover{background:#000}
 .nuit .bouton{background:var(--papier);color:var(--mine)}
 .note{position:absolute;left:0;bottom:0;padding:0 max(5vw,20px) 26px;margin:0;font-size:14px}
-#heure{position:fixed;z-index:5;right:max(4vw,16px);bottom:22px;display:flex;align-items:center;gap:14px;background:var(--papier);color:var(--mine);padding:8px 18px;border-radius:26px;box-shadow:0 6px 24px #0b1a1c40}
-#heure output{font-weight:600;min-width:8.2em;font-variant-numeric:tabular-nums}
-input[type=range]{appearance:none;-webkit-appearance:none;width:min(24vw,230px);height:36px;margin:0;background:none;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#26364e,#e9a861 14%,#f7e3a1 32% 60%,#e48a4a 80%,#26364e)}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#26364e,#e9a861 14%,#f7e3a1 32% 60%,#e48a4a 80%,#26364e)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--mine);border:3px solid var(--papier);box-shadow:0 0 0 1px var(--mine)}
-input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--mine);border:3px solid var(--papier);box-shadow:0 0 0 1px var(--mine)}
+#jour{position:fixed;z-index:5;right:max(5vw,20px);bottom:22px;justify-content:center;width:52px;height:52px;padding:0;background:var(--papier);color:var(--mine);box-shadow:0 6px 24px #0b1a1c40}
+#jour:hover{background:#ece6d6}
+#jour svg{width:28px;height:28px;overflow:visible}
+/* la lune le jour, le soleil la nuit : le dessin montre où mène le clic */
+#jour .astre,#jour .creux,#jour .rayons{transform-origin:12px 12px;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .3s}
+#jour .rayons{transform:rotate(-70deg) scale(.4);opacity:0}
+#jour.soleil .astre{transform:scale(.52)}#jour.soleil .creux{transform:translate(13px,-13px)}#jour.soleil .rayons{transform:none;opacity:1}
+@media(prefers-reduced-motion:reduce){#jour .astre,#jour .creux,#jour .rayons{transition:none}}
 #fiche{position:fixed;z-index:8;right:0;top:var(--tete);bottom:0;width:min(420px,40vw);background:var(--papier);color:var(--mine);padding:0 40px;display:flex;flex-direction:column;justify-content:center;translate:102% 0;visibility:hidden;transition:translate .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
 #fiche.la{translate:0 0;visibility:visible;transition:translate .55s cubic-bezier(.2,.8,.2,1)}
 #fiche h2{font-size:29px;margin-bottom:.5em}
@@ -53,12 +55,11 @@ input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;bac
 dl{margin:0 0 1.8em;display:grid;grid-template-columns:auto 1fr;gap:5px 20px}dt{color:#5d6664}dd{margin:0;font-weight:600}
 .ligne{display:flex;flex-wrap:wrap;gap:10px}
 #fiche button{background:none;color:var(--mine);box-shadow:inset 0 0 0 1.5px var(--mine)}#fiche button:hover{background:#ece6d6}
-.sans-webgl #scene,.sans-webgl #heure{display:none}
+.sans-webgl #scene,.sans-webgl #jour{display:none}
 @media(max-width:760px){
   :root{--tete:64px}
   header{padding:0 16px}header nav{gap:14px}.nom{font-size:20px}header nav a{font-size:16px}header nav .ecrire{padding:0 13px}
-  #heure{left:16px;right:16px;bottom:14px;justify-content:space-between}
-  input[type=range]{width:auto;flex:1}
+  #jour{right:16px;bottom:14px}
   #fin{align-items:flex-start;padding-top:31vh}#fin>div{width:auto}
   .note{padding-bottom:78px;font-size:13px}
   #fiche{width:auto;left:0;top:auto;padding:26px 22px 24px;translate:0 102%}
@@ -75,13 +76,14 @@ dl{margin:0 0 1.8em;display:grid;grid-template-columns:auto 1fr;gap:5px 20px}dt{
   <section id="fin"><div><h2>Celui-là attend son tour.</h2><p>Un arbre du jardin, une idée, une lampe à refaire&nbsp;: passez à l’atelier ou écrivez, il vous répondra.</p><a class="bouton" href="mailto:bonjour@exemple.fr">Écrire à l’atelier</a></div></section>
   <p class="note">Démo : pièces, dimensions et textes d’exemple, en attendant les vrais.</p>
 </main>
-<div id="heure"><output for="h" id="hh">Il est 10 h</output><input id="h" type="range" min="6" max="23" step="0.05" value="10" aria-label="Heure de la journée"></div>
+<button id="jour" class="bouton" type="button" aria-label="Voir de nuit"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="croissant" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path fill="#fff" d="M0 0h24v24H0z"/><circle class="creux" cx="16.6" cy="7.6" r="7.6"/></mask><circle class="astre" cx="12" cy="12" r="9.4" fill="currentColor" mask="url(#croissant)"/><path class="rayons" d="M19.6 12L22.4 12M17.37 17.37L19.35 19.35M12 19.6L12 22.4M6.626 17.37L4.646 19.35M4.4 12L1.6 12M6.626 6.626L4.646 4.646M12 4.4L12 1.6M17.37 6.626L19.35 4.646" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <aside id="fiche" aria-label="La pièce choisie"></aside>
 
 <script src="lib/three.bundle.js"></script>
 <script src="lib/bois.js"></script>
 <script src="lib/pieces.js"></script>
 <script src="lib/main.js"></script>
+<script src="lib/tirette.js"></script>
 <script>
 {
 const T = THREE, { materiau, tourner, theatre, studio, monter, planche, repartir, parId, calme, borne, lisse, mel, vers } = BOIS;
@@ -137,7 +139,7 @@ const rondin = new T.Group(); { const F = { genre: 'plein', ext: [[0, 0], [1.42,
   for (const o of [m, ec]) { o.castShadow = o.receiveShadow = true; rondin.add(o); } rondin.rotation.x = -Math.PI / 2; scene.add(rondin); }
 
 /* ---------- Le soleil passe par la fenêtre et les feuilles. Sa direction est fixe : le dessin sur le mur ne bouge
-   jamais, l'heure ne change que la couleur et la force de la lumière. SX, SY : axes de la carte d'ombre ---------- */
+   jamais, le passage du jour à la nuit ne change que la couleur et la force de la lumière. SX, SY : axes de la carte d'ombre ---------- */
 const S = new T.Vector3(-3.7, 6.4, 8).normalize(), SX = new T.Vector3(0, 1, 0).cross(S).normalize(), SY = S.clone().cross(SX);
 const soleil = new T.DirectionalLight('#fff', 3); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); soleil.shadow.bias = -.0005; soleil.shadow.normalBias = .03; soleil.shadow.radius = 3; scene.add(soleil, soleil.target);
 const fen = new T.Group(); fen.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), S); scene.add(fen); const invisible = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
@@ -154,7 +156,7 @@ const cle = (x, y, vw, duree) => ({ x, y, vw, duree }); // duree : hauteurs d'é
 th.surTaille.push(() => {
   const a = th.w / th.h, port = a < .8; G.a = a; let rangs, fin; G.port = port;
   if (port) rangs = PAIRES.map((l, i) => [-3.15, 3.15, -i * 4.8, l]); else rangs = LARGE;
-  rangs.forEach(([x0, x1, y, l]) => { const ps = l.map(deId); repartir(ps, x0 + .15, x1 - .15); ps.forEach(p => { p.y = y + (p.pend || 0); if (p.fil) p.fil(port ? 4.8 - EP - p.pend - 2.42 : 14); if (p.lampe) p.lampe.pt.distance = !port && y > 0 ? 99 : 4.4 - (p.lampe.pt.decay); }); });
+  rangs.forEach(([x0, x1, y, l]) => { const ps = l.map(deId); repartir(ps, x0 + .15, x1 - .15); ps.forEach(p => { p.y = y + (p.pend || 0); if (p.fil) p.long = port ? 4.9 - EP - p.pend - 2.42 : 14; if (p.lampe) p.lampe.pt.distance = !port && y > 0 ? 99 : 4.4 - (p.lampe.pt.decay); }); });
   const yf = port ? -8 * 4.8 - 7.6 : -14.2; fin = port ? [-4, 4, yf, []] : [-16, 16, yf, []];
   planches.forEach((m, i) => { const r = i < rangs.length ? rangs[i] : i === rangs.length ? fin : null; m.visible = !!r; U.uPl.value[i].set(0, 999, 0); if (!r) return; const L = r[1] - r[0], cx = (r[0] + r[1]) / 2; m.geometry.dispose(); m.geometry = planche(L, EP, PROF, .045, 4); m.position.set(cx, r[2], 0); U.uPl.value[i].set(cx, r[2], L / 2); if (fontes) ecrireNoms(m, L, r[3].map(deId), r[0]); });
   rondin.position.set(port ? 1.1 : 1.6, yf + 1.6, 3.35);
@@ -169,21 +171,25 @@ th.surTaille.push(() => {
 });
 const regard = (s, out) => { const P = G.pas; let i = 0; while (i < P.length - 2 && s > P[i + 1]) i++; const t = borne((s - P[i]) / (P[i + 1] - P[i])); return G.courbe.getPoint((i + mel(t, lisse(0, 1, t), .45)) / (P.length - 1), out); };
 
-/* ---------- L'heure ---------- */
-const now = new Date(), hv = borne(now.getHours() + now.getMinutes() / 60, 6, 23); let hr = calme ? hv : 6.3, but = hv, auto = !calme; const cur = $('#h');
-cur.oninput = () => { auto = false; but = +cur.value; };
+/* ---------- Jour ou nuit : le bouton, ou le fil de la Goutte. On arrive de jour ou de nuit selon l'heure qu'il est ; hr est l'heure du soleil,
+   aussi haut à hr qu'à MIROIR - hr : on y saute au clic sans que rien ne change, pour passer par le soir ou par le matin ---------- */
+const JOUR = 10, NUIT = 21, MIROIR = 26.2, bt = $('#jour'), h0 = new Date().getHours();
+let but = h0 >= 8 && h0 < 19 ? JOUR : NUIT, hr = calme ? but : but === JOUR ? 6.3 : 17, vit = 1.15;
+const nommer = () => { const t = but === JOUR ? 'Voir de nuit' : 'Voir de jour'; bt.classList.toggle('soleil', but === NUIT); bt.title = t; bt.setAttribute('aria-label', t); fil.btn.setAttribute('aria-label', `Tirer le fil de la Goutte : ${t.toLowerCase()}`); };
+const basculer = () => { but = but === JOUR ? NUIT : JOUR; hr = MIROIR - hr; vit = 1.6; nommer(); };
+bt.onclick = basculer;
 const cA = new T.Color(), cB = new T.Color(), R = new T.Vector3(), R2 = new T.Vector3();
 
 const M = BOIS.mains(th, { pieces, zone: '#noms', fiche: '#fiche', prof: PROF, ep: EP, recul: 10, part: .6 });
 document.querySelectorAll('header a').forEach(a => a.addEventListener('click', () => M.poser())); // le menu repose la pièce tenue
 M.montrer = p => { let best = 0, d = 1e9; for (let s = 0; s <= G.tot; s += .05) { regard(s, R2); const e = Math.hypot(R2.x - p.x, R2.y - p.y - 1.5) + (s < .8 ? 5 : 0); if (e < d) { d = e; best = s; } } scrollTo({ top: best * innerHeight, behavior: calme ? 'auto' : 'smooth' }); };
+const fil = BOIS.tirette(th, deId('goutte'), { env, agir: basculer, montrer: M.montrer }); nommer();
 const voile = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshBasicMaterial({ color: '#2f4a4e', transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); scene.add(voile);
 let sx = 0, sy = 0, mx = 0, my = 0, s = scrollY / innerHeight, vx = 0, xp = 0; addEventListener('pointermove', e => { sx = e.clientX / innerWidth - .5; sy = e.clientY / innerHeight - .5; }, { passive: true });
 
 th.surImage.push((dt, t) => {
-  hr = auto ? vers(hr, but, t < .4 ? 0 : 1.15, dt) : vers(hr, but, calme ? 60 : 9, dt); if (auto) { cur.value = hr; if (Math.abs(hr - but) < .02) auto = false; }
+  hr = vers(hr, but, calme ? 60 : t < .4 ? 0 : vit, dt);
   const clair = Math.sin(Math.PI * borne((hr - 6) / 14.2)) < .165; // soleil bas : l'écriture bascule au crème d'un coup, car entre les deux teintes on la lirait mal
-  const mn = Math.round(((hr % 1) * 60) / 5) * 5, hh = Math.floor(hr) + (mn === 60 ? 1 : 0); $('#hh').textContent = `Il est ${hh} h ${String(mn % 60).padStart(2, '0')}`;
   const j = borne((hr - 6) / 14.2), elev = Math.sin(Math.PI * j), jour = lisse(0, .22, elev), nuit = 1 - lisse(.02, .5, elev), soir = hr > 12 ? lisse(17.2, 19.2, hr) : 1 - lisse(6.6, 7.8, hr);
 
   // le regard : tout le mur, puis on longe chaque planche
@@ -199,13 +205,13 @@ th.surImage.push((dt, t) => {
   soleil.color.copy(cA.set('#ff9a4a')).lerp(cB.set('#fff0d6'), lisse(.1, .75, elev)); soleil.intensity = 4.3 * jour;
   const amb = mel(.3, .62, lisse(0, .6, elev)); mMur.envMapIntensity = amb * .92; mMur.color.set('#86abb0').lerp(cA.set('#5d7da6'), nuit * .75); U.uNuit.value = nuit; U.uClair.value = vers(U.uClair.value, clair ? 1 : 0, calme ? 60 : 6, dt); planches.forEach(m => m.material.envMapIntensity = amb); rondin.mats.forEach(m => m.envMapIntensity = amb);
 
-  M.image(dt); let k = 0;
+  M.image(dt); fil.image(dt); let k = 0;
   for (const p of pieces) { const L = p.lampe; p.g.visible = !p.loin || p.et.l > 0; p.reflet(p.et.l, amb); if (!L) continue; const on = soir > (k++ * .13 + .1) || M.prise === p; p.allumer(vers(L.on, on ? 1 : 0, 6, dt)); L.pt.intensity = L.on * mel(8, 30, nuit) * (1 - p.et.l); L.u.uAllume.value = L.on * mel(.55, 1, Math.max(nuit, p.et.l)); }
   voile.position.set(cam.position.x, cam.position.y, cam.position.z - 12); voile.material.opacity = M.k * .86; voile.visible = M.k > .01; voile.material.color.set('#35565b').lerp(cA.set('#16222c'), nuit);
-  document.body.classList.toggle('nuit', clair); $('#heure').style.visibility = M.prise ? 'hidden' : ''; $('#fin>div').style.opacity = M.prise ? 0 : lisse(G.tot - .75, G.tot - .3, s);
+  document.body.classList.toggle('nuit', clair); bt.style.visibility = M.prise ? 'hidden' : ''; $('#fin>div').style.opacity = M.prise ? 0 : lisse(G.tot - .75, G.tot - .3, s);
 });
 document.fonts.load('40px "Playwrite FR"').then(() => { fontes = true; ecrireTitre(false); th.taille(); th.demarre(); });
-window.__demo = { th, pieces, M, G, h: v => { auto = false; hr = but = v; cur.value = v; } };
+window.__demo = { th, pieces, M, G, fil, h: v => { hr = but = v; } };
 }
 </script>
 </body>
