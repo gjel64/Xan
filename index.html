@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <title>Démo 4 – L’étagère</title>
-<meta name="claude:search" content="Démo de site pour un tourneur sur bois : tout le mur bleu de l’atelier d’un seul regard, éclairé par un soleil qui suit l’heure. Au défilement on s’approche et on longe les planches ; on prend une pièce en main, et le soir les lampes s’allument.">
+<meta name="claude:search" content="Démo de site pour un tourneur sur bois : tout le mur bleu de l’atelier d’un seul regard, éclairé selon l’heure. Au défilement on s’approche et on longe les planches ; on prend une pièce en main, et le soir les lampes s’allument.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Playwrite FR";src:url(lib/fonts/playwrite-fr-moderne-latin-400-normal.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Familjen Grotesk";src:url(lib/fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;--mur:#7fa3a8;--mine:#1d2526;--papier:#fbf8f0;--ecrit:"Playwrite FR","Snell Roundhand",cursive}
+:root{color-scheme:light;--tete:76px;--mur:#7fa3a8;--mine:#1d2526;--papier:#fbf8f0;--ecrit:"Playwrite FR","Snell Roundhand",cursive}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--mur)}
 body{margin:0;color:var(--mine);font:450 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;transition:color .6s}
 body.nuit{color:#f3efe2}
-#scene{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+#scene{position:fixed;inset:var(--tete) 0 0;width:100%;height:calc(100% - var(--tete));opacity:0;transition:opacity .6s}
 .pret #scene{opacity:1}
 a{color:inherit;text-underline-offset:.25em}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--papier);outline-offset:3px;border-radius:3px}
-header{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:flex-end;gap:8px;padding:18px max(4vw,14px);font-weight:600;transition:opacity .3s}
-header a{text-decoration:none;color:var(--mine);background:var(--papier);padding:5px 13px 6px;border-radius:3px}header a:hover{text-decoration:underline}
+header{position:fixed;z-index:9;inset:0 0 auto;height:var(--tete);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);background:var(--papier);color:var(--mine);font-weight:700;box-shadow:0 2px 18px #0b1a1c66}
+header nav{display:flex;align-items:center;gap:clamp(20px,2.4vw,36px);font-size:19px}
+header a{display:flex;align-items:center;min-height:44px;text-decoration:none}header a:hover{text-decoration:underline}header a:focus-visible{outline-color:var(--mine)}
+header nav .ecrire{padding:0 20px;background:var(--mine);color:var(--papier);border-radius:3px}header nav .ecrire:hover{background:#000}
+.nom{font-size:27px;letter-spacing:-.01em}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#noms{position:fixed;inset:0;z-index:3;overflow:clip;pointer-events:none}
+#noms{position:fixed;inset:var(--tete) 0 0;z-index:3;overflow:clip;pointer-events:none}
 .piece{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer}
 .piece span{display:none}
 .piece:focus-visible{outline:3px solid var(--papier);outline-offset:2px;border-radius:4px}
@@ -43,7 +46,7 @@ input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;ba
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#26364e,#e9a861 14%,#f7e3a1 32% 60%,#e48a4a 80%,#26364e)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--mine);border:3px solid var(--papier);box-shadow:0 0 0 1px var(--mine)}
 input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--mine);border:3px solid var(--papier);box-shadow:0 0 0 1px var(--mine)}
-#fiche{position:fixed;z-index:8;right:0;top:0;bottom:0;width:min(420px,40vw);background:var(--papier);color:var(--mine);padding:0 40px;display:flex;flex-direction:column;justify-content:center;translate:102% 0;visibility:hidden;transition:translate .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+#fiche{position:fixed;z-index:8;right:0;top:var(--tete);bottom:0;width:min(420px,40vw);background:var(--papier);color:var(--mine);padding:0 40px;display:flex;flex-direction:column;justify-content:center;translate:102% 0;visibility:hidden;transition:translate .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
 #fiche.la{translate:0 0;visibility:visible;transition:translate .55s cubic-bezier(.2,.8,.2,1)}
 #fiche h2{font-size:29px;margin-bottom:.5em}
 #fiche p{margin:0 0 1.2em}
@@ -52,6 +55,8 @@ dl{margin:0 0 1.8em;display:grid;grid-template-columns:auto 1fr;gap:5px 20px}dt{
 #fiche button{background:none;color:var(--mine);box-shadow:inset 0 0 0 1.5px var(--mine)}#fiche button:hover{background:#ece6d6}
 .sans-webgl #scene,.sans-webgl #heure{display:none}
 @media(max-width:760px){
+  :root{--tete:64px}
+  header{padding:0 16px}header nav{gap:14px}.nom{font-size:20px}header nav a{font-size:16px}header nav .ecrire{padding:0 13px}
   #heure{left:16px;right:16px;bottom:14px;justify-content:space-between}
   input[type=range]{width:auto;flex:1}
   #fin{align-items:flex-start;padding-top:31vh}#fin>div{width:auto}
@@ -62,7 +67,7 @@ dl{margin:0 0 1.8em;display:grid;grid-template-columns:auto 1fr;gap:5px 20px}dt{
 </style>
 </head>
 <body>
-<header><a href="#mur">Les pièces</a><a href="#fin">Écrire</a></header>
+<header><a class="nom" href="#haut">Xan Ducasse</a><nav aria-label="Menu"><a href="#mur">Les pièces</a><a class="ecrire" href="#fin">Écrire</a></nav></header>
 <canvas id="scene" aria-hidden="true"></canvas>
 <main>
   <section id="haut"><h1 class="vh">Xan Ducasse, tourneur sur bois</h1></section>
@@ -73,7 +78,6 @@ dl{margin:0 0 1.8em;display:grid;grid-template-columns:auto 1fr;gap:5px 20px}dt{
 <div id="heure"><output for="h" id="hh">Il est 10 h</output><input id="h" type="range" min="6" max="23" step="0.05" value="10" aria-label="Heure de la journée"></div>
 <aside id="fiche" aria-label="La pièce choisie"></aside>
 
-<script src="lib/passage.js"></script>
 <script src="lib/three.bundle.js"></script>
 <script src="lib/bois.js"></script>
 <script src="lib/pieces.js"></script>
@@ -102,19 +106,19 @@ const deId = id => pieces.find(p => p.id === id);
 /* ---------- Le mur : badigeon bleu, nom écrit à la main dessus ---------- */
 const toile = () => { const c = document.createElement('canvas'), t = new T.CanvasTexture(c); t.anisotropy = 8; t.colorSpace = T.NoColorSpace; return [c, t]; };
 const [cT, tT] = toile();
-const U = { uPl: { value: Array.from({ length: NP }, () => new T.Vector3(0, 999, 0)) }, uNuit: { value: 0 }, uTx: { value: tT }, uTb: { value: new T.Vector4(0, 0, 1, 1) } };
+const U = { uPl: { value: Array.from({ length: NP }, () => new T.Vector3(0, 999, 0)) }, uNuit: { value: 0 }, uClair: { value: 0 }, uTx: { value: tT }, uTb: { value: new T.Vector4(0, 0, 1, 1) } };
 const mMur = new T.MeshStandardMaterial({ color: '#86abb0', roughness: .92, envMap: env });
 const bruit = `float hh(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);} float nn(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}`;
 mMur.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW; uniform vec3 uPl[${NP}]; uniform float uNuit; uniform sampler2D uTx; uniform vec4 uTb; float ecrit; ${bruit}`)
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW; uniform vec3 uPl[${NP}]; uniform float uNuit; uniform float uClair; uniform sampler2D uTx; uniform vec4 uTb; float ecrit; ${bruit}`)
     .replace('#include <color_fragment>', `float br=nn(vW.xy*vec2(3.,.9))*.5+nn(vW.xy*vec2(26.,2.2))*.3+nn(vW.xy*9.)*.2; float use=smoothstep(.35,.95,nn(vW.xy*.6+4.)*.65+nn(vW.xy*1.7)*.35)*(1.-uNuit*.8);
       diffuseColor.rgb*=.9+.2*br; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.66,.62),use*.22);
       float oc=1.; for(int i=0;i<${NP};i++){ float dy=uPl[i].y-vW.y; float dx=max(abs(vW.x-uPl[i].x)-uPl[i].z,0.); float k=exp(-dx*3.); oc*=1.-k*(dy>0.?.45*exp(-dy*1.15):.3*exp(dy*3.2)); } diffuseColor.rgb*=oc;
       vec2 q=(vW.xy-uTb.xy)/uTb.zw+.5; vec2 bq=step(vec2(.004),q)*step(q,vec2(.996)); ecrit=texture2D(uTx,clamp(q,0.,1.)).r*bq.x*bq.y*(.82+.18*nn(vW.xy*30.));
-      diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.012,.02,.022),vec3(.9,.86,.74),uNuit),ecrit);`)
+      diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.012,.02,.022),vec3(.9,.86,.74),uClair),ecrit);`)
     .replace('#include <normal_fragment_maps>', `vec2 e_=vec2(.02,0.); float n0=nn(vW.xy*vec2(26.,2.2))+nn(vW.xy*14.)*.6; vec2 g_=vec2(nn((vW.xy+e_.xy)*vec2(26.,2.2))+nn((vW.xy+e_.xy)*14.)*.6-n0,nn((vW.xy+e_.yx)*vec2(26.,2.2))+nn((vW.xy+e_.yx)*14.)*.6-n0); normal=normalize(normal-vec3(g_,0.)*.16);`)
-    .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance+=vec3(.9,.8,.62)*ecrit*uNuit*.3;`); };
+    .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance+=vec3(.9,.8,.62)*ecrit*uClair*.5;`); };
 const mur = new T.Mesh(new T.PlaneGeometry(90, 140), mMur); mur.position.y = -40; mur.receiveShadow = true; scene.add(mur);
 
 /* ---------- Les planches ; le nom de chaque pièce est écrit au crayon sur la tranche ---------- */
@@ -132,14 +136,17 @@ const rondin = new T.Group(); { const F = { genre: 'plein', ext: [[0, 0], [1.42,
   const m = new T.Mesh(tourner(F, { q: .5, tours: 90 }), mb), ec = new T.Mesh(tourner({ genre: 'plein', ext: [[1.42, .04], [1.56, .05], [1.6, .12], [1.58, 1.6], [1.6, 3.2], [1.4, 3.26]] }, { q: .6, tours: 160 }), me); { const a = ec.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), y = a.getY(i), an = Math.atan2(z, x), k = 1 + .009 * Math.sin(an * 31 + 2.6 * Math.sin(y * 2 + an * 5)) + .008 * Math.sin(an * 53 + 3 * Math.sin(an * 7)) + .012 * Math.sin(an * 13 + 2 * Math.sin(an * 4)) + .016 * Math.sin(an * 3 + 1); a.setXYZ(i, x * k, y, z * k); } ec.geometry.computeVertexNormals(); }
   for (const o of [m, ec]) { o.castShadow = o.receiveShadow = true; rondin.add(o); } rondin.rotation.x = -Math.PI / 2; scene.add(rondin); }
 
-/* ---------- Le soleil passe par la fenêtre et les feuilles ---------- */
+/* ---------- Le soleil passe par la fenêtre et les feuilles. Sa direction est fixe : le dessin sur le mur ne bouge
+   jamais, l'heure ne change que la couleur et la force de la lumière. SX, SY : axes de la carte d'ombre ---------- */
+const S = new T.Vector3(-3.7, 6.4, 8).normalize(), SX = new T.Vector3(0, 1, 0).cross(S).normalize(), SY = S.clone().cross(SX);
 const soleil = new T.DirectionalLight('#fff', 3); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); soleil.shadow.bias = -.0005; soleil.shadow.normalBias = .03; soleil.shadow.radius = 3; scene.add(soleil, soleil.target);
-const fen = new T.Group(); scene.add(fen); const invisible = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+const fen = new T.Group(); fen.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), S); scene.add(fen); const invisible = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
 const barre = (w, h, x, y) => { const m = new T.Mesh(new T.BoxGeometry(w, h, .1), invisible); m.position.set(x, y, 0); m.castShadow = true; fen.add(m); };
-for (let k = -3; k <= 3; k++) { barre(3.1, 80, k * 10.6 + 5.3, 0); barre(.24, 80, k * 10.6, 0); barre(.14, 80, k * 10.6 - 1.9, 0); barre(.14, 80, k * 10.6 + 1.9, 0); } for (let k = -13; k <= 11; k++) barre(80, k % 3 ? .14 : 1.6, 0, k * 2.6);
+for (let k = -3; k <= 3; k++) { barre(3.1, 120, k * 10.6 + 5.3, -20); barre(.24, 120, k * 10.6, -20); barre(.14, 120, k * 10.6 - 1.9, -20); barre(.14, 120, k * 10.6 + 1.9, -20); } for (let k = -30; k <= 11; k++) barre(80, k % 3 ? .14 : 1.6, 0, k * 2.6);
 const feuille = new T.Shape(); feuille.moveTo(0, -.32); feuille.quadraticCurveTo(.2, 0, 0, .36); feuille.quadraticCurveTo(-.2, 0, 0, -.32);
-const NF = 380, feuilles = new T.InstancedMesh(new T.ShapeGeometry(feuille, 6), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide }), NF); feuilles.castShadow = true; feuilles.frustumCulled = false; scene.add(feuilles);
-const fx = Array.from({ length: NF }, (_, i) => { const b = i % 17, r = Math.random; return { x: -14 + (b * 5.7 % 29) + (r() - .5) * 2.6, y: (b * 3.9 % 28) - 14 + (r() - .5) * 3.4, z: (r() - .5) * 1.4, a: r() * 6, s: .6 + r() * .8, w: r() * 6, b }; });
+const NF = 380, ETAGES = 3, feuilles = new T.InstancedMesh(new T.ShapeGeometry(feuille, 6), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide }), NF * ETAGES); feuilles.castShadow = true; feuilles.frustumCulled = false; scene.add(feuilles);
+{ let g = 20261; const r = () => (g = g * 16807 % 2147483647) / 2147483647, m = new T.Matrix4(), p = new T.Vector3(), q = new T.Quaternion(), e = new T.Euler(), v = new T.Vector3(); // tirage fixe : le même feuillage à chaque visite
+  for (let i = 0; i < NF * ETAGES; i++) { const b = i % 17, a = r() * 6; p.set(-14 + (b * 5.7 % 29) + (r() - .5) * 2.6, (b * 3.9 % 28) - 14 + (r() - .5) * 3.4 - Math.floor(i / NF) * 28, (r() - .5) * 1.4).addScaledVector(S, 9); feuilles.setMatrixAt(i, m.compose(p, q.setFromEuler(e.set(a * .4, a, a * 2)), v.setScalar(.6 + r() * .8))); } }
 
 /* ---------- Mise en place et trajet du regard ---------- */
 const G = {};
@@ -158,22 +165,24 @@ th.surTaille.push(() => {
     G.cles = [cle(0, -.3, vw, 0), cle(a0, A[2] + h, p, 1.15), cle(a1, A[2] + h, p, .95), cle(b1, B[2] + h, p, .8), cle(b0, B[2] + h, p, 1.25), cle(c0, C[2] + h, p, .9), cle(c1, C[2] + h, p, .95), cle(0, yf + 13.5 / a * .5 - 2.9, 13.5, 1.0)]; }
   G.pas = []; G.cles.reduce((s, c) => (G.pas.push(s + c.duree), s + c.duree), 0); G.tot = G.pas[G.pas.length - 1];
   const V3 = (x, y, z) => new T.Vector3(x, y, z); G.courbe = new T.CatmullRomCurve3(G.cles.map(c => V3(c.x, c.y, Math.log(c.vw) * 6)), false, 'centripetal');
-  $('#fin').style.setProperty('--pl', (2.9 / (13.5 / a) * 100 + 5).toFixed(1) + 'vh'); $('#mur').style.height = Math.max(G.tot - 1.2, .5) * 100 + 'vh';
+  $('#fin').style.setProperty('--pl', (2.9 / (13.5 / a) * th.h + innerHeight * .05).toFixed(0) + 'px'); $('#mur').style.height = Math.max(G.tot - 1.2, .5) * 100 + 'vh';
 });
 const regard = (s, out) => { const P = G.pas; let i = 0; while (i < P.length - 2 && s > P[i + 1]) i++; const t = borne((s - P[i]) / (P[i + 1] - P[i])); return G.courbe.getPoint((i + mel(t, lisse(0, 1, t), .45)) / (P.length - 1), out); };
 
 /* ---------- L'heure ---------- */
 const now = new Date(), hv = borne(now.getHours() + now.getMinutes() / 60, 6, 23); let hr = calme ? hv : 6.3, but = hv, auto = !calme; const cur = $('#h');
 cur.oninput = () => { auto = false; but = +cur.value; };
-const cA = new T.Color(), cB = new T.Color(), S = new T.Vector3(), qF = new T.Quaternion(), Mx = new T.Matrix4(), Vp = new T.Vector3(), Vs = new T.Vector3(), Eu = new T.Euler(), R = new T.Vector3(), R2 = new T.Vector3();
+const cA = new T.Color(), cB = new T.Color(), R = new T.Vector3(), R2 = new T.Vector3();
 
 const M = BOIS.mains(th, { pieces, zone: '#noms', fiche: '#fiche', prof: PROF, ep: EP, recul: 10, part: .6 });
+document.querySelectorAll('header a').forEach(a => a.addEventListener('click', () => M.poser())); // le menu repose la pièce tenue
 M.montrer = p => { let best = 0, d = 1e9; for (let s = 0; s <= G.tot; s += .05) { regard(s, R2); const e = Math.hypot(R2.x - p.x, R2.y - p.y - 1.5) + (s < .8 ? 5 : 0); if (e < d) { d = e; best = s; } } scrollTo({ top: best * innerHeight, behavior: calme ? 'auto' : 'smooth' }); };
 const voile = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshBasicMaterial({ color: '#2f4a4e', transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); scene.add(voile);
 let sx = 0, sy = 0, mx = 0, my = 0, s = scrollY / innerHeight, vx = 0, xp = 0; addEventListener('pointermove', e => { sx = e.clientX / innerWidth - .5; sy = e.clientY / innerHeight - .5; }, { passive: true });
 
 th.surImage.push((dt, t) => {
   hr = auto ? vers(hr, but, t < .4 ? 0 : 1.15, dt) : vers(hr, but, calme ? 60 : 9, dt); if (auto) { cur.value = hr; if (Math.abs(hr - but) < .02) auto = false; }
+  const clair = Math.sin(Math.PI * borne((hr - 6) / 14.2)) < .165; // soleil bas : l'écriture bascule au crème d'un coup, car entre les deux teintes on la lirait mal
   const mn = Math.round(((hr % 1) * 60) / 5) * 5, hh = Math.floor(hr) + (mn === 60 ? 1 : 0); $('#hh').textContent = `Il est ${hh} h ${String(mn % 60).padStart(2, '0')}`;
   const j = borne((hr - 6) / 14.2), elev = Math.sin(Math.PI * j), jour = lisse(0, .22, elev), nuit = 1 - lisse(.02, .5, elev), soir = hr > 12 ? lisse(17.2, 19.2, hr) : 1 - lisse(6.6, 7.8, hr);
 
@@ -182,19 +191,18 @@ th.surImage.push((dt, t) => {
   const vw = Math.exp(R.z / 6), vh = vw / G.a, dist = vh / 2 / TG; vx = vers(vx, calme ? 0 : borne((R.x - xp) / Math.max(dt, .004), -9, 9), 4, dt); xp = R.x;
   const k0 = G.port || calme ? 0 : 1; cam.position.set(R.x + (mx * vw * .1 - vx * .12) * k0, R.y + (vh * .035 - my * vh * .06) * k0, PROF * .7 + dist); cam.lookAt(R.x, R.y, PROF * .7); cam.userData.demiH = vh / 2;
 
-  // soleil
-  S.set(mel(-8.5, 8.5, j), 1.6 + 6.2 * elev, 8).normalize(); const d = borne(vw * .62, 9, 17) * (G.port ? 1.25 : 1), pas = 2 * d / 2048, tx = Math.round(R.x / pas) * pas, ty = Math.round(R.y / pas) * pas;
-  soleil.target.position.set(tx, ty, 0); soleil.position.set(tx, ty, 0).addScaledVector(S, 30);
+  // soleil : la carte d'ombre suit le regard par pas entiers, pour que les bords ne tremblent pas
+  const d = borne(vw * .62, 9, 17) * (G.port ? 1.25 : 1), pas = 2 * d / 2048, cran = A => Math.round((R.x * A.x + R.y * A.y) / pas) * pas, c = R.x * S.x + R.y * S.y;
+  soleil.target.position.set(0, 0, 0).addScaledVector(SX, cran(SX)).addScaledVector(SY, cran(SY)).addScaledVector(S, c); soleil.position.copy(soleil.target.position).addScaledVector(S, 30);
+  fen.position.copy(S).multiplyScalar(14 + c); // glisser le long du rayon ne change pas l'ombre
   const sc = soleil.shadow.camera; if (Math.abs(sc.right - d) > .02) { sc.left = sc.bottom = -d; sc.right = sc.top = d; sc.near = 1; sc.far = 70; sc.updateProjectionMatrix(); }
   soleil.color.copy(cA.set('#ff9a4a')).lerp(cB.set('#fff0d6'), lisse(.1, .75, elev)); soleil.intensity = 4.3 * jour;
-  fen.quaternion.setFromUnitVectors(Vp.set(0, 0, 1), S); fen.position.set(0, 0, 0).addScaledVector(S, 14);
-  fx.forEach((f, i) => { const v = Math.sin(t * .9 + f.w) * .06 + Math.sin(t * .37 + f.b) * .16; Vp.set(f.x + v * 1.4, f.y + v + (G.port ? Math.round(R.y / 28) * 28 : R.y < -9 ? -14 : 0), f.z).addScaledVector(S, 9); Mx.compose(Vp, qF.setFromEuler(Eu.set(f.a * .4 + v, f.a, f.a * 2 + v * 2)), Vs.setScalar(f.s * (jour > .02 ? 1 : 0))); feuilles.setMatrixAt(i, Mx); }); feuilles.instanceMatrix.needsUpdate = true;
-  const amb = mel(.115, .62, lisse(0, .6, elev)); mMur.envMapIntensity = amb * .92; mMur.color.set('#86abb0').lerp(cA.set('#5d7da6'), nuit * .75); U.uNuit.value = nuit; planches.forEach(m => m.material.envMapIntensity = amb); rondin.mats.forEach(m => m.envMapIntensity = amb);
+  const amb = mel(.3, .62, lisse(0, .6, elev)); mMur.envMapIntensity = amb * .92; mMur.color.set('#86abb0').lerp(cA.set('#5d7da6'), nuit * .75); U.uNuit.value = nuit; U.uClair.value = vers(U.uClair.value, clair ? 1 : 0, calme ? 60 : 6, dt); planches.forEach(m => m.material.envMapIntensity = amb); rondin.mats.forEach(m => m.envMapIntensity = amb);
 
   M.image(dt); let k = 0;
   for (const p of pieces) { const L = p.lampe; p.g.visible = !p.loin || p.et.l > 0; p.reflet(p.et.l, amb); if (!L) continue; const on = soir > (k++ * .13 + .1) || M.prise === p; p.allumer(vers(L.on, on ? 1 : 0, 6, dt)); L.pt.intensity = L.on * mel(8, 30, nuit) * (1 - p.et.l); L.u.uAllume.value = L.on * mel(.55, 1, Math.max(nuit, p.et.l)); }
   voile.position.set(cam.position.x, cam.position.y, cam.position.z - 12); voile.material.opacity = M.k * .86; voile.visible = M.k > .01; voile.material.color.set('#35565b').lerp(cA.set('#16222c'), nuit);
-  document.body.classList.toggle('nuit', nuit > .72); $('#heure').style.visibility = M.prise ? 'hidden' : ''; $('header').style.opacity = M.prise ? 0 : 1; $('#fin>div').style.opacity = M.prise ? 0 : lisse(G.tot - .75, G.tot - .3, s);
+  document.body.classList.toggle('nuit', clair); $('#heure').style.visibility = M.prise ? 'hidden' : ''; $('#fin>div').style.opacity = M.prise ? 0 : lisse(G.tot - .75, G.tot - .3, s);
 });
 document.fonts.load('40px "Playwrite FR"').then(() => { fontes = true; ecrireTitre(false); th.taille(); th.demarre(); });
 window.__demo = { th, pieces, M, G, h: v => { auto = false; hr = but = v; cur.value = v; } };
