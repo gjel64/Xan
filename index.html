@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Démo 4 – L’étagère</title>
-<meta name="claude:search" content="Démo de site pour un tourneur sur bois : tout le mur bleu de l’atelier d’un seul regard, de jour ou de nuit. Au défilement on s’approche et on longe les planches ; on prend une pièce en main, et la nuit les lampes s’allument.">
+<title>Xan Ducasse, tourneur sur bois</title>
+<meta name="description" content="Xan Ducasse, tourneur sur bois : petits et grands abat-jour, accessoires, appliques murales, lampes de table et de chevet, et d’autres pièces.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Playwrite FR";src:url(lib/fonts/playwrite-fr-moderne-latin-400-normal.woff2) format("woff2");font-display:block}
@@ -15,17 +15,23 @@ body{margin:0;color:var(--mine);font:450 17px/1.5 "Familjen Grotesk",system-ui,s
 body.nuit{color:#f3efe2}
 #scene{position:fixed;inset:var(--tete) 0 0;width:100%;height:calc(100% - var(--tete));opacity:0;transition:opacity .6s}
 .pret #scene{opacity:1}
+/* la photo du mur qu'on quitte, qui s'efface sur celui où l'on arrive */
+#passage{position:fixed;inset:var(--tete) 0 0;width:100%;height:calc(100% - var(--tete));z-index:1;opacity:0;pointer-events:none}
 a{color:inherit;text-underline-offset:.25em}
 a:focus-visible,button:focus-visible{outline:3px solid var(--papier);outline-offset:3px;border-radius:3px}
 header{position:fixed;z-index:9;inset:0 0 auto;height:var(--tete);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);background:var(--papier);color:var(--mine);font-weight:700;box-shadow:0 2px 18px #0b1a1c66}
 header nav{display:flex;align-items:center;gap:clamp(20px,2.4vw,36px);font-size:19px}
-header a{display:flex;align-items:center;min-height:44px;text-decoration:none}header a:hover{text-decoration:underline}header a:focus-visible{outline-color:var(--mine)}
+header a{display:flex;align-items:center;min-height:44px;text-decoration:none}header a:hover{text-decoration:underline}header a:focus-visible,header button:focus-visible{outline-color:var(--mine)}
+#menu{position:relative}
+#menu button{all:unset;display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}#menu button:hover{text-decoration:underline;text-underline-offset:.25em}#menu button:focus-visible{outline:3px solid var(--mine);outline-offset:3px;border-radius:3px}
+#menu svg{width:12px;height:8px;transition:rotate .2s}#menu [aria-expanded=true] svg{rotate:180deg}
+#menu ul{position:absolute;right:-20px;top:calc(100% + 16px);margin:0;padding:8px 0;list-style:none;background:var(--papier);border-radius:3px;box-shadow:0 10px 34px #0b1a1c59;white-space:nowrap;font-weight:500;font-size:18px}
+#menu li a{min-height:46px;padding:0 26px}#menu li a:hover{background:#ece6d6;text-decoration:none}#menu li a[aria-current]{font-weight:700;box-shadow:inset 4px 0 var(--mine)}#menu li a:focus-visible{outline-offset:-3px}
 header nav .ecrire{padding:0 20px;background:var(--mine);color:var(--papier);border-radius:3px}header nav .ecrire:hover{background:#000}
 .nom{font-size:27px;letter-spacing:-.01em}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #noms{position:fixed;inset:var(--tete) 0 0;z-index:3;overflow:clip;pointer-events:none}
 .piece{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer}
-.piece span{display:none}
 .tirette{z-index:1;cursor:grab;touch-action:none}.tirette:active{cursor:grabbing}
 .piece:focus-visible{outline:3px solid var(--papier);outline-offset:2px;border-radius:4px}
 main{position:relative;z-index:2;pointer-events:none}
@@ -36,12 +42,15 @@ main{position:relative;z-index:2;pointer-events:none}
 h2{margin:0;font:400 clamp(28px,3.3vw,52px)/1.55 var(--ecrit);text-wrap:balance}
 #fin h2{margin-bottom:.3em}
 #fin p{margin:0 0 20px;max-width:25em}
+#fin .ligne{gap:12px 24px;align-items:center}#suite{display:inline-flex;align-items:center;min-height:48px;font-weight:600}#suite[hidden]{display:none}
 .bouton,#fiche button,#fiche .demander{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--mine);color:var(--papier);text-decoration:none;font:600 16px/1 "Familjen Grotesk",system-ui,sans-serif;border:0;border-radius:3px;cursor:pointer}
 .bouton:hover,#fiche .demander:hover{background:#000}
 .nuit .bouton{background:var(--papier);color:var(--mine)}
-.note{position:absolute;left:0;bottom:0;padding:0 max(5vw,20px) 26px;margin:0;font-size:14px}
+.note{position:absolute;left:0;bottom:0;padding:0 max(5vw,20px) 37px;margin:0;font-size:14px}
+.mur .note{padding-left:calc(max(5vw,20px) + 136px)}
 #jour{position:fixed;z-index:5;right:max(5vw,20px);bottom:22px;justify-content:center;width:52px;height:52px;padding:0;background:var(--papier);color:var(--mine);box-shadow:0 6px 24px #0b1a1c40}
-#jour:hover{background:#ece6d6}
+#jour:hover,#retour:hover{background:#ece6d6}
+#retour{position:fixed;z-index:5;left:max(5vw,20px);bottom:22px;height:52px;gap:10px;background:var(--papier);color:var(--mine);box-shadow:0 6px 24px #0b1a1c40}#retour[hidden]{display:none}#retour svg{width:16px;height:14px}
 #jour svg{width:28px;height:28px;overflow:visible}
 /* la lune le jour, le soleil la nuit : le dessin montre où mène le clic */
 #jour .astre,#jour .creux,#jour .rayons{transform-origin:12px 12px;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .3s}
@@ -55,38 +64,43 @@ h2{margin:0;font:400 clamp(28px,3.3vw,52px)/1.55 var(--ecrit);text-wrap:balance}
 dl{margin:0 0 1.8em;display:grid;grid-template-columns:auto 1fr;gap:5px 20px}dt{color:#5d6664}dd{margin:0;font-weight:600}
 .ligne{display:flex;flex-wrap:wrap;gap:10px}
 #fiche button{background:none;color:var(--mine);box-shadow:inset 0 0 0 1.5px var(--mine)}#fiche button:hover{background:#ece6d6}
-.sans-webgl #scene,.sans-webgl #jour{display:none}
+.sans-webgl #scene,.sans-webgl #jour,.sans-webgl #menu{display:none}
 @media(max-width:760px){
   :root{--tete:64px}
   header{padding:0 16px}header nav{gap:14px}.nom{font-size:20px}header nav a{font-size:16px}header nav .ecrire{padding:0 13px}
-  #jour{right:16px;bottom:14px}
-  #fin{align-items:flex-start;padding-top:31vh}#fin>div{width:auto}
-  .note{padding-bottom:78px;font-size:13px}
+  #menu ul{position:fixed;right:0;left:0;top:var(--tete);border-radius:0}#menu li a{padding:0 22px;min-height:50px}
+  #jour{right:16px;bottom:14px}#retour{left:16px;bottom:14px}
+  #fin{align-items:flex-start;padding-top:calc(20vh + var(--tete) + 14px)}#fin>div{width:auto}
+  .note,.mur .note{padding:0 16px 78px;font-size:13px}
   #fiche{width:auto;left:0;top:auto;padding:26px 22px 24px;translate:0 102%}
   #fiche h2{font-size:23px}#fiche p{margin-bottom:.8em}dl{margin-bottom:1.1em;font-size:16px}
 }
+@media(max-width:760px) and (max-height:640px){#suite{display:none}}
 </style>
 </head>
 <body>
-<header><a class="nom" href="#haut">Xan Ducasse</a><nav aria-label="Menu"><a href="#mur">Les pièces</a><a class="ecrire" href="#fin">Écrire</a></nav></header>
+<header><a class="nom" href="#">Xan Ducasse</a><nav aria-label="Menu"><div id="menu"><button type="button" aria-expanded="false" aria-controls="categories">Les pièces<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul id="categories" hidden></ul></div><a class="ecrire" href="#fin">Écrire</a></nav></header>
 <canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="passage" aria-hidden="true"></canvas>
 <main>
-  <section id="haut"><h1 class="vh">Xan Ducasse, tourneur sur bois</h1></section>
+  <section id="haut"><h1 class="vh" tabindex="-1">Xan Ducasse, tourneur sur bois</h1></section>
   <section id="mur" aria-label="Les pièces"><div id="noms"></div></section>
-  <section id="fin"><div><h2>Celui-là attend son tour.</h2><p>Un arbre du jardin, une idée, une lampe à refaire&nbsp;: passez à l’atelier ou écrivez, il vous répondra.</p><a class="bouton" href="mailto:bonjour@exemple.fr">Écrire à l’atelier</a></div></section>
+  <section id="fin"><div><h2>Celui-là attend son tour.</h2><p>Un arbre du jardin, une idée, une lampe à refaire&nbsp;: passez à l’atelier ou écrivez, il vous répondra.</p><div class="ligne"><a class="bouton" href="mailto:bonjour@exemple.fr">Écrire à l’atelier</a><a id="suite" hidden></a></div></div></section>
   <p class="note">Démo : pièces, dimensions et textes d’exemple, en attendant les vrais.</p>
 </main>
+<a id="retour" class="bouton" href="#" hidden><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M7.5 1L1.5 7l6 6M2 7h13.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Retour</a>
 <button id="jour" class="bouton" type="button" aria-label="Voir de nuit"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="croissant" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path fill="#fff" d="M0 0h24v24H0z"/><circle class="creux" cx="16.6" cy="7.6" r="7.6"/></mask><circle class="astre" cx="12" cy="12" r="9.4" fill="currentColor" mask="url(#croissant)"/><path class="rayons" d="M19.6 12L22.4 12M17.37 17.37L19.35 19.35M12 19.6L12 22.4M6.626 17.37L4.646 19.35M4.4 12L1.6 12M6.626 6.626L4.646 4.646M12 4.4L12 1.6M17.37 6.626L19.35 4.646" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <aside id="fiche" aria-label="La pièce choisie"></aside>
 
 <script src="lib/three.bundle.js"></script>
 <script src="lib/bois.js"></script>
 <script src="lib/pieces.js"></script>
+<script src="lib/murs.js"></script>
 <script src="lib/main.js"></script>
 <script src="lib/tirette.js"></script>
 <script>
 {
-const T = THREE, { materiau, tourner, theatre, studio, monter, planche, repartir, parId, calme, borne, lisse, mel, vers } = BOIS;
+const T = THREE, { materiau, tourner, theatre, studio, monter, planche, repartir, couper, parId, MURS, ACCUEIL, calme, borne, lisse, mel, vers } = BOIS;
 const $ = s => document.querySelector(s);
 const th = theatre($('#scene'), { fond: '#7fa3a8', ombres: true, dprMax: 1.6 });
 const { scene, cam, renderer } = th, FOV = 24, TG = Math.tan(FOV * Math.PI / 360); cam.fov = FOV;
@@ -94,34 +108,41 @@ const env = studio(renderer, '#93a9ab', [['#ffffff', 3.2, [-4, 6, 9], [9, 7]], [
 const envMain = studio(renderer, '#5d7477', [['#fff4e0', 8, [-6, 6, 7], [6, 6]], ['#ffe2bd', 1.6, [7, -2, 4], [4, 8]], ['#cfe4ea', 2.4, [4, 3, -9], [9, 5]]]);
 scene.environment = env;
 
-/* ---------- Les planches : [gauche, droite, hauteur, pièces] ---------- */
-const EP = .42, PROF = 2.4, NP = 12, H = 4.65;
-const LARGE = [
-  [-3.6, 12.6, 2.5, ['goutte', 'chevet', 'lanterne', 'champignon', 'noeud']],
-  [-12.6, 7.2, -2.25, ['plat', 'moulins', 'bol', 'galet', 'ecorce', 'coupe']],
-  [-5.4, 11.2, -6.75, ['vase', 'bougeoirs', 'toupies', 'soliflore', 'boite', 'cepes']],
-];
-const PAIRES = [['chevet', 'lanterne'], ['champignon', 'noeud'], ['goutte', 'galet'], ['plat', 'moulins'], ['bol', 'coupe'], ['ecorce', 'vase'], ['bougeoirs', 'toupies'], ['soliflore', 'boite', 'cepes']]; // téléphone
-const pieces = LARGE.flatMap(l => l[3]).map(id => monter(parId[id], { env, envMain, plafond: 4.4 })); pieces.forEach(p => { scene.add(p.g); if (p.lampe) p.lampe.pt.color.set('#ffb56b'); });
-const deId = id => pieces.find(p => p.id === id);
+const EP = .42, PROF = 2.4, EPP = .78, PROFP = 3.1, NP = 12; // planches et poutres : épaisseur, profondeur
 
-/* ---------- Le mur : badigeon bleu, nom écrit à la main dessus ---------- */
+/* ---------- Les pièces : fabriquées la première fois qu'on en a besoin ---------- */
+const faites = {};
+const piece = id => { if (faites[id]) return faites[id]; const p = faites[id] = monter(parId[id], { env, envMain }); p.g.visible = false; scene.add(p.g); M.inscrire(p, MURS.find(m => m.embleme === id)); if (id === 'goutte') { fil = BOIS.tirette(th, p, { env, agir: () => basculer(), montrer: M.montrer }); nommer(); } return p; };
+
+/* ---------- Le mur : badigeon bleu ---------- */
 const toile = () => { const c = document.createElement('canvas'), t = new T.CanvasTexture(c); t.anisotropy = 8; t.colorSpace = T.NoColorSpace; return [c, t]; };
-const [cT, tT] = toile();
-const U = { uPl: { value: Array.from({ length: NP }, () => new T.Vector3(0, 999, 0)) }, uNuit: { value: 0 }, uClair: { value: 0 }, uTx: { value: tT }, uTb: { value: new T.Vector4(0, 0, 1, 1) } };
+const U = { uPl: { value: Array.from({ length: NP }, () => new T.Vector3(0, 999, 0)) }, uNuit: { value: 0 } };
 const mMur = new T.MeshStandardMaterial({ color: '#86abb0', roughness: .92, envMap: env });
 const bruit = `float hh(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);} float nn(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}`;
 mMur.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW; uniform vec3 uPl[${NP}]; uniform float uNuit; uniform float uClair; uniform sampler2D uTx; uniform vec4 uTb; float ecrit; ${bruit}`)
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW; uniform vec3 uPl[${NP}]; uniform float uNuit; ${bruit}`)
     .replace('#include <color_fragment>', `float br=nn(vW.xy*vec2(3.,.9))*.5+nn(vW.xy*vec2(26.,2.2))*.3+nn(vW.xy*9.)*.2; float use=smoothstep(.35,.95,nn(vW.xy*.6+4.)*.65+nn(vW.xy*1.7)*.35)*(1.-uNuit*.8);
       diffuseColor.rgb*=.9+.2*br; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.66,.62),use*.22);
-      float oc=1.; for(int i=0;i<${NP};i++){ float dy=uPl[i].y-vW.y; float dx=max(abs(vW.x-uPl[i].x)-uPl[i].z,0.); float k=exp(-dx*3.); oc*=1.-k*(dy>0.?.45*exp(-dy*1.15):.3*exp(dy*3.2)); } diffuseColor.rgb*=oc;
-      vec2 q=(vW.xy-uTb.xy)/uTb.zw+.5; vec2 bq=step(vec2(.004),q)*step(q,vec2(.996)); ecrit=texture2D(uTx,clamp(q,0.,1.)).r*bq.x*bq.y*(.82+.18*nn(vW.xy*30.));
-      diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.012,.02,.022),vec3(.9,.86,.74),uClair),ecrit);`)
-    .replace('#include <normal_fragment_maps>', `vec2 e_=vec2(.02,0.); float n0=nn(vW.xy*vec2(26.,2.2))+nn(vW.xy*14.)*.6; vec2 g_=vec2(nn((vW.xy+e_.xy)*vec2(26.,2.2))+nn((vW.xy+e_.xy)*14.)*.6-n0,nn((vW.xy+e_.yx)*vec2(26.,2.2))+nn((vW.xy+e_.yx)*14.)*.6-n0); normal=normalize(normal-vec3(g_,0.)*.16);`)
-    .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance+=vec3(.9,.8,.62)*ecrit*uClair*.5;`); };
+      float oc=1.; for(int i=0;i<${NP};i++){ float dy=uPl[i].y-vW.y; float dx=max(abs(vW.x-uPl[i].x)-uPl[i].z,0.); float k=exp(-dx*3.); oc*=1.-k*(dy>0.?.45*exp(-dy*1.15):.3*exp(dy*3.2)); } diffuseColor.rgb*=oc;`)
+    .replace('#include <normal_fragment_maps>', `vec2 e_=vec2(.02,0.); float n0=nn(vW.xy*vec2(26.,2.2))+nn(vW.xy*14.)*.6; vec2 g_=vec2(nn((vW.xy+e_.xy)*vec2(26.,2.2))+nn((vW.xy+e_.xy)*14.)*.6-n0,nn((vW.xy+e_.yx)*vec2(26.,2.2))+nn((vW.xy+e_.yx)*14.)*.6-n0); normal=normalize(normal-vec3(g_,0.)*.16);`); };
 const mur = new T.Mesh(new T.PlaneGeometry(90, 140), mMur); mur.position.y = -40; mur.receiveShadow = true; scene.add(mur);
+
+/* ---------- Ce qui est écrit à la main sur le mur. lignes : textes, ou [texte, échelle] ; larg : largeur à ne pas dépasser ---------- */
+const uClair = { value: 0 }, uVu = { value: 1 }, ecrits = new T.Group(), dejaEcrits = {}, plan1 = new T.PlaneGeometry(1, 1), plan0 = plan1.clone().translate(.5, 0, 0); scene.add(ecrits);
+const encre = (t, u = {}) => new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: { value: t }, uClair, uVu, uLong: { value: 1 }, ...u },
+  vertexShader: 'varying vec2 vU; varying vec2 vW; void main(){ vU=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xy; gl_Position=projectionMatrix*viewMatrix*w; }',
+  fragmentShader: `varying vec2 vU; varying vec2 vW; uniform sampler2D uT; uniform float uClair; uniform float uVu; uniform float uLong; ${bruit} void main(){ float a=uVu*texture2D(uT,vU).r*(.8+.2*nn(vW*30.))*step(vU.x,uLong); gl_FragColor=vec4(mix(vec3(.07,.11,.115),vec3(.94,.9,.79),uClair),a); }` });
+function ecrire(lignes, { taille, larg = 99, angle = 0, gauche = false, inter = 1.5 }) {
+  const cle = JSON.stringify([lignes, taille, larg, angle, gauche]); if (dejaEcrits[cle]) return dejaEcrits[cle];
+  const [c, t] = toile(), g = c.getContext('2d'), L = lignes.map(l => Array.isArray(l) ? l : [l, 1]), police = px => `${px}px "Playwrite FR"`;
+  const mesure = L.map(([x, k]) => { g.font = police(100 * k); return g.measureText(x).width / 100; }), s = Math.min(taille, larg / Math.max(...mesure)), W = Math.max(...mesure) * s + s * .5; // s : taille des lettres, en unités du mur
+  let y = 0; const bases = L.map(([, k], i) => y += i ? s * inter * (k * .55 + .45) * (k < 1 ? .84 : 1) : s * 1.15), H = y + s * .75, r = Math.min(150, 2048 / W);
+  c.width = Math.ceil(W * r); c.height = Math.ceil(H * r); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textAlign = gauche ? 'left' : 'center';
+  L.forEach(([x, k], i) => { g.font = police(s * k * r); g.fillText(x, (gauche ? s * .25 : W / 2) * r, bases[i] * r); g.strokeStyle = '#fff'; g.lineJoin = 'round'; g.lineWidth = s * k * r * .014; g.strokeText(x, (gauche ? s * .25 : W / 2) * r, bases[i] * r); }); t.needsUpdate = true;
+  const m = new T.Mesh(plan1, encre(t)); m.scale.set(W, H, 1); m.rotation.z = angle; return dejaEcrits[cle] = Object.assign(m, { W, H, s, base: bases[0] });
+}
+const trait = (() => { const [c, t] = toile(); c.width = 512; c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 512, 32); g.strokeStyle = '#fff'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(8, 18); g.bezierCurveTo(150, 8, 330, 24, 504, 12); g.stroke(); return t; })(); // le trait sous le nom qu'on survole
 
 /* ---------- Les planches ; le nom de chaque pièce est écrit au crayon sur la tranche ---------- */
 const planches = Array.from({ length: NP }, (_, i) => { const [c, t] = toile(), u = { uNm: { value: t }, uLg: { value: 1 } };
@@ -129,9 +150,11 @@ const planches = Array.from({ length: NP }, (_, i) => { const [c, t] = toile(), 
     fsCouleur: `if(vNo.z>.9){ float nm=texture2D(uNm,vec2(vP.x/uLg+.5,vP.y/${EP.toFixed(3)}+1.)).r; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.009,.008),nm*.96); }` }); mat.envMap = env; mat.shadowSide = T.FrontSide;
   const m = new T.Mesh(new T.BufferGeometry(), mat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return Object.assign(m, { c, t, u }); });
 const RES = 190; let fontes = false;
-function ecrireNoms(m, L, ps, x0) { const c = m.c, k = Math.min(RES, 4096 / L); c.width = Math.round(L * k); c.height = Math.round(EP * k); const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.font = `${.185 * k}px "Playwrite FR"`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.strokeStyle = '#fff'; g.lineWidth = .007 * k; ps.forEach(p => { g.fillText(p.nom, (p.x - x0) * k, c.height * .63); g.strokeText(p.nom, (p.x - x0) * k, c.height * .63); }); m.t.dispose(); m.t.needsUpdate = true; m.u.uLg.value = L; }
-function ecrireTitre(port) { const W = cT.width = 2048, H = cT.height = port ? 1240 : 1240, g = cT.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.textBaseline = 'alphabetic'; g.translate(0, H * .04); g.rotate(-.03);
-  g.font = '400px "Playwrite FR"'; const s = 400 * W * .9 / g.measureText('Ducasse').width; g.font = `${s}px "Playwrite FR"`; g.fillText('Xan', 40, H * .36); g.fillText('Ducasse', 40, H * .74); g.font = `${s * .36}px "Playwrite FR"`; g.fillText('tourneur sur bois', 60, H * .96); tT.dispose(); tT.needsUpdate = true; }
+function ecrireNoms(m, L, ps, x0) { const c = m.c, k = Math.min(RES, 4096 / L); c.width = Math.round(L * k); c.height = Math.round(EP * k); const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.font = `${.225 * k}px "Playwrite FR"`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.strokeStyle = '#fff'; g.lineWidth = .007 * k; ps.forEach(p => { g.fillText(p.nom, (p.x - x0) * k, c.height * .63); g.strokeText(p.nom, (p.x - x0) * k, c.height * .63); }); m.t.dispose(); m.t.needsUpdate = true; m.u.uLg.value = L; }
+// les poutres du plafond, où pendent les abat-jour
+const bPoutre = materiau('frene', { axe: [1, 0, .01], moelle: [0, -1.1, -1.4], graine: 23, stries: .4, contraste: .5, freq: 4, onde: .7, relief: .6, clair: '#c8a271', fonce: '#8a6238' }); bPoutre.envMap = env; bPoutre.shadowSide = T.FrontSide;
+const poutres = Array.from({ length: 6 }, () => { const m = new T.Mesh(planche(70, EPP, PROFP, .07, 4), bPoutre); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; });
+const bRosace = new T.MeshStandardMaterial({ color: '#2a2320', roughness: .7, envMap: env }), attaches = Array.from({ length: 6 }, () => { const m = new T.Mesh(new T.CylinderGeometry(.26, .2, .12, 28), bRosace); m.castShadow = true; scene.add(m); return m; });
 
 // le rondin qui attend, sur la dernière planche
 const rondin = new T.Group(); { const F = { genre: 'plein', ext: [[0, 0], [1.42, 0, 1], [1.46, .03], [1.46, 3.3], [0, 3.32]] }, mb = materiau('frene', { moelle: [.16, 0, .1], graine: 6, onde: .75, freq: 9, contraste: .8, clair: '#dcbb8a', fonce: '#8a5a30', rAubier: 1.12, aubier: '#ead6ae' }), me = new T.MeshStandardMaterial({ color: '#4d3f33', roughness: 1 }); mb.envMap = me.envMap = env; rondin.mats = [mb, me];
@@ -150,40 +173,108 @@ const NF = 380, ETAGES = 3, feuilles = new T.InstancedMesh(new T.ShapeGeometry(f
 { let g = 20261; const r = () => (g = g * 16807 % 2147483647) / 2147483647, m = new T.Matrix4(), p = new T.Vector3(), q = new T.Quaternion(), e = new T.Euler(), v = new T.Vector3(); // tirage fixe : le même feuillage à chaque visite
   for (let i = 0; i < NF * ETAGES; i++) { const b = i % 17, a = r() * 6; p.set(-14 + (b * 5.7 % 29) + (r() - .5) * 2.6, (b * 3.9 % 28) - 14 + (r() - .5) * 3.4 - Math.floor(i / NF) * 28, (r() - .5) * 1.4).addScaledVector(S, 9); feuilles.setMatrixAt(i, m.compose(p, q.setFromEuler(e.set(a * .4, a, a * 2)), v.setScalar(.6 + r() * .8))); } }
 
-/* ---------- Mise en place et trajet du regard ---------- */
-const G = {};
+/* ---------- Les ampoules : toujours le même nombre de lumières, sinon la carte graphique recompile tout en changeant de mur ---------- */
+const lumieres = Array.from({ length: 5 }, () => { const l = new T.PointLight('#ffb56b', 0, 99, 99); scene.add(l); return l; });
+
+/* ---------- Mise en place d'un mur et trajet du regard ---------- */
+const G = {}; let ici = ACCUEIL, fil = null;
+const HAUTM = 11.3, LARGM = 20, DESSUS = .5; // ce qu'il faut voir du mur sur ordinateur : le cadrage est le même partout, donc le mur ne bouge pas quand on en change
 const cle = (x, y, vw, duree) => ({ x, y, vw, duree }); // duree : hauteurs d'écran à faire défiler pour y arriver
-th.surTaille.push(() => {
-  const a = th.w / th.h, port = a < .8; G.a = a; let rangs, fin; G.port = port;
-  if (port) rangs = PAIRES.map((l, i) => [-3.15, 3.15, -i * 4.8, l]); else rangs = LARGE;
-  rangs.forEach(([x0, x1, y, l]) => { const ps = l.map(deId); repartir(ps, x0 + .15, x1 - .15); ps.forEach(p => { p.y = y + (p.pend || 0); if (p.fil) p.long = port ? 4.9 - EP - p.pend - 2.42 : 14; if (p.lampe) p.lampe.pt.distance = !port && y > 0 ? 99 : 4.4 - (p.lampe.pt.decay); }); });
-  const yf = port ? -8 * 4.8 - 7.6 : -14.2; fin = port ? [-4, 4, yf, []] : [-16, 16, yf, []];
-  planches.forEach((m, i) => { const r = i < rangs.length ? rangs[i] : i === rangs.length ? fin : null; m.visible = !!r; U.uPl.value[i].set(0, 999, 0); if (!r) return; const L = r[1] - r[0], cx = (r[0] + r[1]) / 2; m.geometry.dispose(); m.geometry = planche(L, EP, PROF, .045, 4); m.position.set(cx, r[2], 0); U.uPl.value[i].set(cx, r[2], L / 2); if (fontes) ecrireNoms(m, L, r[3].map(deId), r[0]); });
+// téléphone : on range les pièces par rangs, l'un sous l'autre, dans l'ordre de la liste
+function ranger(mur) {
+  const d = { places: {}, planches: [], poutres: [0] }; let y = 0, premier = true;
+  for (const pose of ['fil', 'mur', 'planche']) for (const rang of couper(mur.pieces.map(piece).filter(p => p.pose === pose), 6.5)) {
+    const h = Math.max(...rang.map(p => p.haut)), xs = rang.map(p => (repartir(rang, -3.2, 3.2), p.x));
+    if (pose === 'planche') { y -= .75 + h; d.planches.push([-3.15, 3.15, y, rang.map(p => p.id), 1]); y -= EP + .15; }
+    else { if (pose === 'fil') { if (!premier) { y -= .75 + EPP; d.poutres.push(y); } y -= 1.35; } else y -= .7; rang.forEach((p, i) => d.places[p.id] = [xs[i], y - h - (pose === 'fil' && i % 2 ? -.45 : 0)]); y -= h + (rang.some(p => p.id === 'goutte') ? 1.6 : 1); }
+    premier = false;
+  }
+  return Object.assign(d, { bas: y - .3 });
+}
+function placer() {
+  const a = th.w / th.h, port = a < 1.1, acc = ici === ACCUEIL, D = port ? ici.etroit || ranger(ici) : ici.large; Object.assign(G, { a, port });
+  const titre = port ? ecrire(ici.legende || ici.titre, { taille: 1.05, larg: 5.7, gauche: true, angle: .03 }) : ecrire(ici.titre, { taille: acc ? 1.4 : 1.15, larg: 5.3, gauche: true, angle: .03 });
+  const vw = port ? 6.9 : Math.max(LARGM, HAUTM * a), vh = vw / a, dist = vh / 2 / TG + PROF * .7, haut = port ? EPP + .55 + titre.H : DESSUS, yc = haut - vh / 2;
+  // une pièce loin du mur paraît décalée vers le bord : où écrire son nom pour qu'il tombe dessous
+  const surMur = (x, y, z) => { const k = dist / (dist - z); return [x * k, port ? y : yc + (y - yc) * k]; };
+  Object.values(faites).forEach(p => p.g.visible = false); ecrits.clear();
+  const liste = ici.pieces.map(piece), rangs = D.planches || [], hautsP = D.poutres || [0];
+
+  // planches et poutres
+  const lf = port ? 6.75 : 13.5, hf = lf / a, yf = port ? D.bas - hf * .84 + 1.2 : Math.min(-HAUTM, haut - vh) - 6.2, toutes = [...rangs, port ? [-4, 4, yf, []] : [-16, 16, yf, []]];
+  planches.forEach((m, i) => { const r = toutes[i]; m.visible = !!r; U.uPl.value[i].set(0, 999, 0); if (!r) return; const [x0, x1, y, ids, ech = 1] = r, L = x1 - x0, cx = (x0 + x1) / 2, ps = ids.map(piece);
+    ps.forEach(p => p.ech = ech); repartir(ps, x0 + .1, x1 - .1); ps.forEach(p => p.y = y); m.geometry.dispose(); m.geometry = planche(L, EP, PROF, .045, 4); m.position.set(cx, y, 0); U.uPl.value[i].set(cx, y, L / 2); ecrireNoms(m, L, acc ? [] : ps, x0); });
+  poutres.forEach((m, i) => { m.visible = i < hautsP.length; if (m.visible) { m.position.set(0, hautsP[i] + EPP, 0); U.uPl.value[NP - 1 - i].set(0, hautsP[i] + EPP, 40); } });
+  const solides = [...toutes.map(([x0, x1, y]) => [x0, x1, y, EP]), ...hautsP.map(y => [-40, 40, y + EPP, EPP])];
+
+  // pièces suspendues et appliques, avec leur nom écrit dessous
+  let n = 0; attaches.forEach(m => m.visible = false);
+  for (const p of liste) {
+    p.ecrit = null; if (D.places?.[p.id]) { [p.x, p.y, p.ech = 1] = D.places[p.id];
+      if (!acc) { const [x, y] = surMur(p.x, p.y, p.z), e = ecrire([p.nom], { taille: port ? .33 : .34 }); e.position.set(x, y - (p.extra ? 1.25 : p.pose === 'mur' ? .6 : .6 + p.demi * .06) - (port ? .15 : 0), .015); ecrits.add(e); p.ecrit = [x, e.position.y, e.W, e.H * .8]; } }
+    if (p.fil) { const pl = Math.min(...hautsP.filter(y => y > p.y)); p.long = (pl - p.y) / p.ech - p.tete; p.fil(p.long); const m = attaches[n++]; m.visible = true; m.position.set(p.x, pl - .06, p.z); }
+  }
+  // à l'accueil : le nom de chaque catégorie, et le trait qui se tire dessous au survol
+  if (acc) { const rangees = D.legendes, lig = i => port ? rangees[i >> 1] : rangees[i < 3 ? 0 : 1];
+    MURS.forEach((m, i) => { const p = faites[m.embleme], [x] = surMur(p.x, p.y, p.z), e = ecrire(m.legende || [m.nom], { taille: port ? .3 : .38, larg: port ? 3.2 : 4, inter: 1.42 }); e.position.set(x, lig(i) - e.H / 2 + e.base - .1, .015); ecrits.add(e); p.ecrit = [x, e.position.y, e.W, e.H];
+      const u = p.trait ||= new T.Mesh(plan0, encre(trait, { uLong: { value: 0 } })), W = e.W - e.s * .5; u.scale.set(W, W / 16, 1); u.position.set(x - W / 2, e.position.y - e.H / 2 + e.s * .28, .016); ecrits.add(u); }); }
+
+  // le titre du mur
+  titre.position.set((port ? -3.2 : -9.3) + titre.W / 2, port ? haut - .1 - titre.H / 2 : acc ? -5.1 : -1.5 - titre.H / 2, .015); ecrits.add(titre);
   rondin.position.set(port ? 1.1 : 1.6, yf + 1.6, 3.35);
-  if (port) { U.uTb.value.set(0, 7.1, 5.9, 3.57); const v = 6.75, h = v / a, bas = y => y + 2.9 - h * .06;
-    G.cles = [cle(0, 9.6 - h * 1.16 / 2, v * 1.16, 0), cle(0, -.6, v, .5), cle(0, -7 * 4.8 + 1.6, v, 7 * 4.8 / h * 1.35), cle(0, yf + h * .5 - 1.4 - h * .16, v, .9)]; }
-  else { const vw = Math.max(27.4, 17.4 * a), p = Math.max(10.6, 6.6 * a), m = p / 2 - .9, h = 1.75, lim = (x0, x1) => x1 - x0 < p - 1.8 ? [(x0 + x1) / 2, (x0 + x1) / 2] : [x0 + m, x1 - m], [A, B, C] = rangs, [a0, a1] = lim(A[0], A[1]), [b0, b1] = lim(B[0], B[1]), [c0, c1] = lim(C[0], C[1]);
-    U.uTb.value.set(-8.4, 5.4, 7.6, 4.6);
-    G.cles = [cle(0, -.3, vw, 0), cle(a0, A[2] + h, p, 1.15), cle(a1, A[2] + h, p, .95), cle(b1, B[2] + h, p, .8), cle(b0, B[2] + h, p, 1.25), cle(c0, C[2] + h, p, .9), cle(c1, C[2] + h, p, .95), cle(0, yf + 13.5 / a * .5 - 2.9, 13.5, 1.0)]; }
+
+  // le regard : le mur entier (au téléphone, de haut en bas), puis le rondin qui attend
+  const fin = port ? cle(0, yf + hf * .5 - 1.4 - hf * .16, lf, 1.25) : cle(0, yf + hf * .5 - 2.9, lf, 1.25);
+  G.cles = [cle(0, yc, vw, 0)]; if (port && haut - D.bas > vh * 1.04) { const y = D.bas + vh / 2; G.cles.push(cle(0, y, vw, (yc - y) / vh * 1.15)); } G.cles.push(fin);
   G.pas = []; G.cles.reduce((s, c) => (G.pas.push(s + c.duree), s + c.duree), 0); G.tot = G.pas[G.pas.length - 1];
-  const V3 = (x, y, z) => new T.Vector3(x, y, z); G.courbe = new T.CatmullRomCurve3(G.cles.map(c => V3(c.x, c.y, Math.log(c.vw) * 6)), false, 'centripetal');
-  $('#fin').style.setProperty('--pl', (2.9 / (13.5 / a) * th.h + innerHeight * .05).toFixed(0) + 'px'); $('#mur').style.height = Math.max(G.tot - 1.2, .5) * 100 + 'vh';
-});
+  G.courbe = new T.CatmullRomCurve3(G.cles.map(c => new T.Vector3(c.x, c.y, Math.log(c.vw) * 6)), false, 'centripetal');
+  $('#fin').style.setProperty('--pl', (2.9 / hf * th.h + innerHeight * .05).toFixed(0) + 'px'); $('#mur').style.height = Math.max(G.tot - 1.2, 0) * 100 + 'vh';
+
+  // jusqu'où porte chaque ampoule : la planche ou la poutre au-dessus, la planche au-dessous
+  for (const p of liste) { p.g.visible = true; p.g.position.set(p.x, p.y, p.z); p.g.scale.setScalar(p.ech); p.g.updateMatrixWorld(true);
+    for (const L of p.lampes) { L.ou.getWorldPosition(R); const sur = solides.filter(([x0, x1]) => R.x > x0 && R.x < x1); L.libre = Math.min(99, ...sur.map(([, , y, e]) => y - e - R.y).filter(v => v > 0)); L.sol = Math.min(99, ...sur.map(([, , y]) => R.y - y).filter(v => v > 0)) + .02; } }
+  return liste;
+}
+th.surTaille.push(() => { if (fontes) placer(); });
 const regard = (s, out) => { const P = G.pas; let i = 0; while (i < P.length - 2 && s > P[i + 1]) i++; const t = borne((s - P[i]) / (P[i + 1] - P[i])); return G.courbe.getPoint((i + mel(t, lisse(0, 1, t), .45)) / (P.length - 1), out); };
 
 /* ---------- Jour ou nuit : le bouton, ou le fil de la Goutte. On arrive de jour ou de nuit selon l'heure qu'il est ; hr est l'heure du soleil,
    aussi haut à hr qu'à MIROIR - hr : on y saute au clic sans que rien ne change, pour passer par le soir ou par le matin ---------- */
 const JOUR = 10, NUIT = 21, MIROIR = 26.2, bt = $('#jour'), h0 = new Date().getHours();
 let but = h0 >= 8 && h0 < 19 ? JOUR : NUIT, hr = calme ? but : but === JOUR ? 6.3 : 17, vit = 1.15;
-const nommer = () => { const t = but === JOUR ? 'Voir de nuit' : 'Voir de jour'; bt.classList.toggle('soleil', but === NUIT); bt.title = t; bt.setAttribute('aria-label', t); fil.btn.setAttribute('aria-label', `Tirer le fil de la Goutte : ${t.toLowerCase()}`); };
+const nommer = () => { const t = but === JOUR ? 'Voir de nuit' : 'Voir de jour'; fil?.btn.setAttribute('aria-label', `Tirer le fil de la Goutte : ${t.toLowerCase()}`); bt.classList.toggle('soleil', but === NUIT); bt.title = t; bt.setAttribute('aria-label', t); };
 const basculer = () => { but = but === JOUR ? NUIT : JOUR; hr = MIROIR - hr; vit = 1.6; nommer(); };
 bt.onclick = basculer;
 const cA = new T.Color(), cB = new T.Color(), R = new T.Vector3(), R2 = new T.Vector3();
 
-const M = BOIS.mains(th, { pieces, zone: '#noms', fiche: '#fiche', prof: PROF, ep: EP, recul: 10, part: .6 });
-document.querySelectorAll('header a').forEach(a => a.addEventListener('click', () => M.poser())); // le menu repose la pièce tenue
+const M = BOIS.mains(th, { zone: '#noms', fiche: '#fiche', prof: PROF, ep: EP, recul: 10, part: .6 });
 M.montrer = p => { let best = 0, d = 1e9; for (let s = 0; s <= G.tot; s += .05) { regard(s, R2); const e = Math.hypot(R2.x - p.x, R2.y - p.y - 1.5) + (s < .8 ? 5 : 0); if (e < d) { d = e; best = s; } } scrollTo({ top: best * innerHeight, behavior: calme ? 'auto' : 'smooth' }); };
-const fil = BOIS.tirette(th, deId('goutte'), { env, agir: basculer, montrer: M.montrer }); nommer();
+
+/* ---------- Passer d'un mur à l'autre : l'adresse de la page dit où l'on est (#appliques), donc les liens et le bouton précédent marchent.
+   On garde une photo du mur qu'on quitte, posée par-dessus, et on l'efface : le mur reste, les pièces changent ---------- */
+const photo = $('#passage'), h1 = $('h1'), menu = $('#menu button'), liste = $('#categories'), retour = $('#retour'), suite = $('#suite');
+const lien = m => { const a = document.createElement('a'); a.href = '#' + m.id; a.textContent = m.nom; return a; };
+MURS.forEach(m => { const li = document.createElement('li'); li.append(lien(m)); liste.append(li); });
+const ouvrir = o => { menu.setAttribute('aria-expanded', o); liste.hidden = !o; };
+menu.onclick = () => { M.poser(); ouvrir(liste.hidden); };
+addEventListener('pointerdown', e => { if (!e.target.closest('#menu')) ouvrir(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !liste.hidden) { ouvrir(false); menu.focus(); } });
+$('#menu').addEventListener('focusout', e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) ouvrir(false); });
+const duMur = () => MURS.find(m => m.id === decodeURIComponent(location.hash.slice(1))) || ACCUEIL;
+function habiller() { // ce qui, dans la page, dépend du mur
+  const acc = ici === ACCUEIL, i = MURS.indexOf(ici), apres = MURS[(i + 1) % MURS.length];
+  h1.textContent = ici.nom; document.title = acc ? ici.nom : `${ici.nom} – Xan Ducasse`; retour.hidden = suite.hidden = acc; document.body.classList.toggle('mur', !acc); suite.href = '#' + apres.id; suite.textContent = `Mur suivant : ${apres.nom}`;
+  liste.querySelectorAll('a').forEach((a, k) => k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+function aller() {
+  const m = duMur(); ouvrir(false); if (m === ici) { M.poser(); return scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }); }
+  renderer.render(scene, cam); const vue = renderer.domElement; photo.width = vue.width; photo.height = vue.height; photo.getContext('2d').drawImage(vue, 0, 0); photo.getAnimations().forEach(x => x.cancel());
+  ici = m; M.changer(placer(), m === ACCUEIL); habiller(); scrollTo({ top: 0, behavior: 'instant' }); s = 0; xp = 0; vx = 0; h1.focus({ preventScroll: true });
+  photo.animate([{ opacity: 1 }, { opacity: 1, offset: .08 }, { opacity: 0 }], { duration: calme ? 200 : 900, easing: 'ease-in-out' });
+}
+history.scrollRestoration = 'manual'; addEventListener('hashchange', aller);
+document.querySelectorAll('header .nom, #retour').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (location.hash) history.pushState(null, '', location.pathname + location.search); aller(); }));
+$('.ecrire').addEventListener('click', e => { e.preventDefault(); M.poser(); ouvrir(false); scrollTo({ top: document.documentElement.scrollHeight, behavior: calme ? 'auto' : 'smooth' }); });
 const voile = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshBasicMaterial({ color: '#2f4a4e', transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); scene.add(voile);
 let sx = 0, sy = 0, mx = 0, my = 0, s = scrollY / innerHeight, vx = 0, xp = 0; addEventListener('pointermove', e => { sx = e.clientX / innerWidth - .5; sy = e.clientY / innerHeight - .5; }, { passive: true });
 
@@ -203,15 +294,20 @@ th.surImage.push((dt, t) => {
   fen.position.copy(S).multiplyScalar(14 + c); // glisser le long du rayon ne change pas l'ombre
   const sc = soleil.shadow.camera; if (Math.abs(sc.right - d) > .02) { sc.left = sc.bottom = -d; sc.right = sc.top = d; sc.near = 1; sc.far = 70; sc.updateProjectionMatrix(); }
   soleil.color.copy(cA.set('#ff9a4a')).lerp(cB.set('#fff0d6'), lisse(.1, .75, elev)); soleil.intensity = 4.3 * jour;
-  const amb = mel(.3, .62, lisse(0, .6, elev)); mMur.envMapIntensity = amb * .92; mMur.color.set('#86abb0').lerp(cA.set('#5d7da6'), nuit * .75); U.uNuit.value = nuit; U.uClair.value = vers(U.uClair.value, clair ? 1 : 0, calme ? 60 : 6, dt); planches.forEach(m => m.material.envMapIntensity = amb); rondin.mats.forEach(m => m.envMapIntensity = amb);
+  const amb = mel(.3, .62, lisse(0, .6, elev)); mMur.envMapIntensity = amb * .92; mMur.color.set('#86abb0').lerp(cA.set('#5d7da6'), nuit * .75); U.uNuit.value = nuit; uClair.value = vers(uClair.value, clair ? 1 : 0, calme ? 60 : 6, dt); planches.forEach(m => m.material.envMapIntensity = amb); bPoutre.envMapIntensity = bRosace.envMapIntensity = amb; rondin.mats.forEach(m => m.envMapIntensity = amb);
 
-  M.image(dt); fil.image(dt); let k = 0;
-  for (const p of pieces) { const L = p.lampe; p.g.visible = !p.loin || p.et.l > 0; p.reflet(p.et.l, amb); if (!L) continue; const on = soir > (k++ * .13 + .1) || M.prise === p; p.allumer(vers(L.on, on ? 1 : 0, 6, dt)); L.pt.intensity = L.on * mel(8, 30, nuit) * (1 - p.et.l); L.u.uAllume.value = L.on * mel(.55, 1, Math.max(nuit, p.et.l)); }
+  M.image(dt); uVu.value = 1 - M.k; let k = 0, n = 0;
+  for (const p of M.liste) { const l = p.et.l; p.g.visible = !p.loin || l > 0; p.reflet(l, amb); if (p.fil) p.fil(p.long + 3 * l); if (p.extra) fil.image(dt); if (p.trait) p.trait.material.uniforms.uLong.value = p.et.h; if (!p.lampes.length) continue;
+    const on = soir > (k++ * .13 + .1) || M.prise === p; p.allumer(vers(p.on, on ? 1 : 0, 6, dt)); const force = p.on * mel(.55, 1, Math.max(nuit, l)); if (p.lueur) p.lueur.material.opacity = p.on * nuit * .8 * (1 - l);
+    for (const L of p.lampes) { if (L.u) L.u.uAllume.value = force; if (p.halo) continue; const pt = lumieres[n++]; if (!pt) break; L.ou.getWorldPosition(pt.position); pt.distance = L.libre; pt.decay = L.sol; pt.intensity = p.on * mel(8, 30, nuit) * (1 - l) * Math.max(p.z / 1.5, 1) * (L.nue ? .5 : 1); } }
+  for (; n < lumieres.length; n++) lumieres[n].intensity = 0;
   voile.position.set(cam.position.x, cam.position.y, cam.position.z - 12); voile.material.opacity = M.k * .86; voile.visible = M.k > .01; voile.material.color.set('#35565b').lerp(cA.set('#16222c'), nuit);
-  document.body.classList.toggle('nuit', clair); bt.style.visibility = M.prise ? 'hidden' : ''; $('#fin>div').style.opacity = M.prise ? 0 : lisse(G.tot - .75, G.tot - .3, s);
+  document.body.classList.toggle('nuit', clair); bt.style.visibility = retour.style.visibility = M.prise ? 'hidden' : ''; $('#fin>div').style.opacity = M.prise ? 0 : lisse(G.tot - .75, G.tot - .3, s);
 });
-document.fonts.load('40px "Playwrite FR"').then(() => { fontes = true; ecrireTitre(false); th.taille(); th.demarre(); });
-window.__demo = { th, pieces, M, G, fil, h: v => { hr = but = v; } };
+document.fonts.load('40px "Playwrite FR"').then(() => { fontes = true; ici = duMur(); th.taille(); M.changer(ici.pieces.map(piece), ici === ACCUEIL); habiller(); nommer(); th.demarre();
+  // les autres murs se préparent une pièce à la fois, quand le navigateur n'a rien d'autre à faire
+  const reste = MURS.flatMap(m => m.pieces), plusTard = window.requestIdleCallback || (f => setTimeout(f, 200)), suivante = () => { const id = reste.shift(); if (id) { piece(id); plusTard(suivante); } }; setTimeout(() => plusTard(suivante), 1500); });
+window.__demo = { th, faites, M, G, get fil() { return fil; }, h: v => { hr = but = v; } };
 }
 </script>
 </body>
