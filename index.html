@@ -2,13 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Xan Ducasse, tourneur sur bois</title>
-<meta name="description" content="Xan Ducasse, tourneur sur bois : petits et grands abat-jour, accessoires, appliques murales, lampes de table et de chevet, et d’autres pièces.">
+<title>ERNAIART – Xan Ducasse, tourneur sur bois</title>
+<meta name="description" content="ERNAIART, l’atelier de Xan Ducasse, tourneur sur bois : petits et grands abat-jour, accessoires, appliques murales, lampes de table et de chevet, et d’autres pièces.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="lib/logo.svg?v=1.4" type="image/svg+xml">
 <style>
-@font-face{font-family:"Playwrite FR";src:url(lib/fonts/playwrite-fr-moderne-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Ernaiart";src:url(lib/fonts/ernaiart.woff2?v=1.4) format("woff2");font-display:block}
 @font-face{font-family:"Familjen Grotesk";src:url(lib/fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;--tete:76px;--mur:#bdb8ae;--mine:#1d2526;--papier:#fbf8f0;--ecrit:"Playwrite FR","Snell Roundhand",cursive}
+:root{color-scheme:light;--tete:76px;--mur:#bdb8ae;--mine:#1d2526;--papier:#fbf8f0;--rouge:#8e2b1f;--ecrit:"Ernaiart",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--mur)}
 body{margin:0;color:var(--mine);font:450 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;transition:color .6s}
@@ -28,7 +29,7 @@ header a{display:flex;align-items:center;min-height:44px;text-decoration:none}he
 #menu ul{position:absolute;right:-20px;top:calc(100% + 16px);margin:0;padding:8px 0;list-style:none;background:var(--papier);border-radius:3px;box-shadow:0 10px 34px #0b1a1c59;white-space:nowrap;font-weight:500;font-size:18px}
 #menu li a{min-height:46px;padding:0 26px}#menu li a:hover{background:#ece6d6;text-decoration:none}#menu li a[aria-current]{font-weight:700;box-shadow:inset 4px 0 var(--mine)}#menu li a:focus-visible{outline-offset:-3px}
 header nav .ecrire{padding:0 20px;background:var(--mine);color:var(--papier);border-radius:3px}header nav .ecrire:hover{background:#000}
-.nom{font-size:27px;letter-spacing:-.01em}
+header .nom{gap:13px;font:400 31px/1 var(--ecrit)}header .nom:hover{text-decoration:none}.nom svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:50}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #noms{position:fixed;inset:var(--tete) 0 0;z-index:3;overflow:clip;pointer-events:none}
 .piece{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer}
@@ -39,15 +40,19 @@ main{position:relative;z-index:2;pointer-events:none}
 #fin{height:120vh;display:flex;align-items:flex-end;padding:0 max(5vw,20px) var(--pl,40vh)}
 #fin>div{width:min(38vw,30em);transition:opacity .4s}
 #fin a{pointer-events:auto}
-h2{margin:0;font:400 clamp(28px,3.3vw,52px)/1.55 var(--ecrit);text-wrap:balance}
-#fin h2{margin-bottom:.3em}
+h2{margin:0;font:400 clamp(27px,3vw,46px)/1.2 var(--ecrit);text-wrap:balance}
+#fin h2{margin-bottom:.45em}
 #fin p{margin:0 0 20px;max-width:25em}
 #fin .ligne{gap:12px 24px;align-items:center}#suite{display:inline-flex;align-items:center;min-height:48px;font-weight:600}#suite[hidden]{display:none}
 .bouton,#fiche button,#fiche .demander{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--mine);color:var(--papier);text-decoration:none;font:600 16px/1 "Familjen Grotesk",system-ui,sans-serif;border:0;border-radius:3px;cursor:pointer}
 .bouton:hover,#fiche .demander:hover{background:#000}
 .nuit .bouton{background:var(--papier);color:var(--mine)}
-.note{position:absolute;left:0;bottom:0;padding:0 max(5vw,20px) 37px;margin:0;font-size:14px}
-.mur .note{padding-left:calc(max(5vw,20px) + 136px)}
+#contact{position:relative;z-index:3;display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:0 max(4vw,32px);padding:64px max(5vw,20px) 0;background:var(--papier);color:var(--mine);scroll-margin-top:var(--tete);box-shadow:0 -2px 18px #0b1a1c66}
+#contact .atelier{align-self:center}#contact h2{margin-bottom:.7em}#contact dl{margin:0;gap:14px 26px;font-size:19px}#contact dd a{display:inline-block}#contact dd a:hover{text-decoration-thickness:2px}#contact :is(a,iframe):focus-visible{outline-color:var(--mine)}
+#contact .adresse{display:block;white-space:pre-line}#contact .route{margin-top:4px}#contact .route[hidden]{display:none}
+#contact iframe{display:block;width:100%;height:min(440px,60vh);border:0;border-radius:3px;background:#ece6d6}
+.note{grid-column:1/-1;display:flex;align-items:center;min-height:96px;margin:0;padding-right:72px;font-size:14px}
+.mur .note{padding-left:136px}
 #jour{position:fixed;z-index:5;right:max(5vw,20px);bottom:22px;justify-content:center;width:52px;height:52px;padding:0;background:var(--papier);color:var(--mine);box-shadow:0 6px 24px #0b1a1c40}
 #jour:hover,#retour:hover{background:#ece6d6}
 #retour{position:fixed;z-index:5;left:max(5vw,20px);bottom:22px;height:52px;gap:10px;background:var(--papier);color:var(--mine);box-shadow:0 6px 24px #0b1a1c40}#retour[hidden]{display:none}#retour svg{width:16px;height:14px}
@@ -61,43 +66,50 @@ h2{margin:0;font:400 clamp(28px,3.3vw,52px)/1.55 var(--ecrit);text-wrap:balance}
 #fiche.la{translate:0 0;visibility:visible;transition:translate .55s cubic-bezier(.2,.8,.2,1)}
 #fiche h2{font-size:29px;margin-bottom:.5em}
 #fiche p{margin:0 0 1.2em}
-dl{margin:0 0 1.8em;display:grid;grid-template-columns:auto 1fr;gap:5px 20px}dt{color:#5d6664}dd{margin:0;font-weight:600}
+#fiche .prix{margin:0 0 .8em;font:400 32px/1.1 var(--ecrit);color:var(--rouge)}
+dl{margin:0 0 1.4em;display:grid;grid-template-columns:auto 1fr;gap:5px 20px}dt{color:#5d6664}dd{margin:0;font-weight:600}
 .ligne{display:flex;flex-wrap:wrap;gap:10px}
 #fiche button{background:none;color:var(--mine);box-shadow:inset 0 0 0 1.5px var(--mine)}#fiche button:hover{background:#ece6d6}
 .sans-webgl #scene,.sans-webgl #jour,.sans-webgl #menu{display:none}
 @media(max-width:760px){
   :root{--tete:64px}
-  header{padding:0 16px}header nav{gap:14px}.nom{font-size:20px}header nav a{font-size:16px}header nav .ecrire{padding:0 13px}
+  header{padding:0 16px}header nav{gap:14px;font-size:17px}header .nom{gap:8px;font-size:21px}.nom svg{width:32px;height:32px}header nav a{font-size:16px}header nav .ecrire{padding:0 13px}
   #menu ul{position:fixed;right:0;left:0;top:var(--tete);border-radius:0}#menu li a{padding:0 22px;min-height:50px}
   #jour{right:16px;bottom:14px}#retour{left:16px;bottom:14px}
   #fin{align-items:flex-start;padding-top:calc(20vh + var(--tete) + 14px)}#fin>div{width:auto}
-  .note,.mur .note{padding:0 16px 78px;font-size:13px}
+  #contact{grid-template-columns:1fr;gap:28px;padding:36px 16px 0}#contact dl{gap:10px 20px;font-size:17px}#contact iframe{height:300px}
+  .note,.mur .note{align-items:start;min-height:0;padding:0 0 84px;font-size:13px}
   #fiche{width:auto;left:0;top:auto;padding:26px 22px 24px;translate:0 102%}
-  #fiche h2{font-size:23px}#fiche p{margin-bottom:.8em}dl{margin-bottom:1.1em;font-size:16px}
+  #fiche h2{font-size:23px}#fiche p{margin-bottom:.8em}#fiche .prix{margin-bottom:.6em;font-size:27px}dl{margin-bottom:.9em;font-size:16px}
 }
+@media(max-width:429px){header .nom{gap:6px;font-size:18px}.nom svg{width:27px;height:27px}}
+@media(max-width:350px){.nom svg{display:none}}
+@media(max-width:379px){header nav{gap:11px}header nav a,#menu button{font-size:15px}header nav .ecrire{padding:0 10px}}
 @media(max-width:760px) and (max-height:640px){#suite{display:none}}
 </style>
 </head>
 <body>
-<header><a class="nom" href="#">Xan Ducasse</a><nav aria-label="Menu"><div id="menu"><button type="button" aria-expanded="false" aria-controls="categories">Les pièces<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul id="categories" hidden></ul></div><a class="ecrire" href="#fin">Écrire</a></nav></header>
+<header><a class="nom" href="#"><svg viewBox="-263 -263 526 526" aria-hidden="true"><circle r="238"/><circle r="150"/></svg>ERNAIART</a><nav aria-label="Menu"><div id="menu"><button type="button" aria-expanded="false" aria-controls="categories">Les pièces<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul id="categories" hidden></ul></div><a class="ecrire" href="#contact">Contact</a></nav></header>
 <canvas id="scene" aria-hidden="true"></canvas>
 <canvas id="passage" aria-hidden="true"></canvas>
 <main>
-  <section id="haut"><h1 class="vh" tabindex="-1">Xan Ducasse, tourneur sur bois</h1></section>
+  <section id="haut"><h1 class="vh" tabindex="-1">ERNAIART – Xan Ducasse, tourneur sur bois</h1></section>
   <section id="mur" aria-label="Les pièces"><div id="noms"></div></section>
-  <section id="fin"><div><h2>Celui-là attend son tour.</h2><p>Un arbre du jardin, une idée, une lampe à refaire&nbsp;: passez à l’atelier ou écrivez, il vous répondra.</p><div class="ligne"><a class="bouton" href="mailto:bonjour@exemple.fr">Écrire à l’atelier</a><a id="suite" hidden></a></div></div></section>
-  <p class="note">Démo : pièces, dimensions et textes d’exemple, en attendant les vrais.</p>
+  <section id="fin"><div><h2>Celui-là attend son tour.</h2><p>Un arbre du jardin, une idée, une lampe à refaire&nbsp;: passez à l’atelier, appelez ou écrivez, il vous répondra.</p><div class="ligne"><a class="bouton joindre" href="#contact">Joindre l’atelier</a><a id="suite" hidden></a></div></div></section>
 </main>
+<footer id="contact"><div class="atelier"><h2>L’atelier</h2><dl><dt>Mail</dt><dd class="mail"></dd><dt>Téléphone</dt><dd class="tel"></dd><dt>Instagram</dt><dd class="insta"></dd><dt>Adresse</dt><dd><span class="adresse"></span><a class="route" target="_blank" rel="noopener" hidden>Itinéraire</a></dd></dl></div><iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><p class="note">Démo : pièces, dimensions, prix, coordonnées et textes d’exemple, en attendant les vrais.</p></footer>
 <a id="retour" class="bouton" href="#" hidden><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M7.5 1L1.5 7l6 6M2 7h13.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Retour</a>
 <button id="jour" class="bouton" type="button" aria-label="Voir de nuit"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="croissant" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path fill="#fff" d="M0 0h24v24H0z"/><circle class="creux" cx="16.6" cy="7.6" r="7.6"/></mask><circle class="astre" cx="12" cy="12" r="9.4" fill="currentColor" mask="url(#croissant)"/><path class="rayons" d="M19.6 12L22.4 12M17.37 17.37L19.35 19.35M12 19.6L12 22.4M6.626 17.37L4.646 19.35M4.4 12L1.6 12M6.626 6.626L4.646 4.646M12 4.4L12 1.6M17.37 6.626L19.35 4.646" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <aside id="fiche" aria-label="La pièce choisie"></aside>
 
-<script src="lib/three.bundle.js"></script>
-<script src="lib/bois.js"></script>
-<script src="lib/pieces.js"></script>
-<script src="lib/murs.js"></script>
-<script src="lib/main.js"></script>
-<script src="lib/tirette.js"></script>
+<!-- ?v= : à changer à chaque mise en ligne, sinon les navigateurs gardent les anciens fichiers -->
+<script src="lib/three.bundle.js?v=1.4"></script>
+<script src="lib/bois.js?v=1.4"></script>
+<script src="lib/contact.js?v=1.4"></script>
+<script src="lib/pieces.js?v=1.4"></script>
+<script src="lib/murs.js?v=1.4"></script>
+<script src="lib/main.js?v=1.4"></script>
+<script src="lib/tirette.js?v=1.4"></script>
 <script>
 {
 const T = THREE, { materiau, tourner, theatre, studio, monter, planche, repartir, couper, parId, MURS, ACCUEIL, calme, borne, lisse, mel, vers } = BOIS;
@@ -128,29 +140,29 @@ mMur.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     .replace('#include <normal_fragment_maps>', `vec2 e_=vec2(.02,0.); float n0=nn(vW.xy*vec2(26.,2.2))+nn(vW.xy*14.)*.6; vec2 g_=vec2(nn((vW.xy+e_.xy)*vec2(26.,2.2))+nn((vW.xy+e_.xy)*14.)*.6-n0,nn((vW.xy+e_.yx)*vec2(26.,2.2))+nn((vW.xy+e_.yx)*14.)*.6-n0); normal=normalize(normal-vec3(g_,0.)*.16);`); };
 const mur = new T.Mesh(new T.PlaneGeometry(90, 140), mMur); mur.position.y = -40; mur.receiveShadow = true; scene.add(mur);
 
-/* ---------- Ce qui est écrit à la main sur le mur. lignes : textes, ou [texte, échelle] ; larg : largeur à ne pas dépasser ---------- */
+/* ---------- Ce qui est peint sur le mur. lignes : textes, ou [texte, échelle] ; larg : largeur à ne pas dépasser ---------- */
 const uClair = { value: 0 }, uVu = { value: 1 }, ecrits = new T.Group(), dejaEcrits = {}, plan1 = new T.PlaneGeometry(1, 1), plan0 = plan1.clone().translate(.5, 0, 0); scene.add(ecrits);
 const encre = (t, u = {}) => new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: { value: t }, uClair, uVu, uLong: { value: 1 }, ...u },
   vertexShader: 'varying vec2 vU; varying vec2 vW; void main(){ vU=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xy; gl_Position=projectionMatrix*viewMatrix*w; }',
   fragmentShader: `varying vec2 vU; varying vec2 vW; uniform sampler2D uT; uniform float uClair; uniform float uVu; uniform float uLong; ${bruit} void main(){ float a=uVu*texture2D(uT,vU).r*(.8+.2*nn(vW*30.))*step(vU.x,uLong); gl_FragColor=vec4(mix(vec3(.07,.11,.115),vec3(.94,.9,.79),uClair),a); }` });
-function ecrire(lignes, { taille, larg = 99, angle = 0, gauche = false, inter = 1.5 }) {
-  const cle = JSON.stringify([lignes, taille, larg, angle, gauche]); if (dejaEcrits[cle]) return dejaEcrits[cle];
-  const [c, t] = toile(), g = c.getContext('2d'), L = lignes.map(l => Array.isArray(l) ? l : [l, 1]), police = px => `${px}px "Playwrite FR"`;
+function ecrire(lignes, { taille, larg = 99, gauche = false, inter = 1.1 }) {
+  const cle = JSON.stringify([lignes, taille, larg, gauche]); if (dejaEcrits[cle]) return dejaEcrits[cle];
+  const [c, t] = toile(), g = c.getContext('2d'), L = lignes.map(l => Array.isArray(l) ? l : [l, 1]), police = px => `${px}px "Ernaiart"`;
   const mesure = L.map(([x, k]) => { g.font = police(100 * k); return g.measureText(x).width / 100; }), s = Math.min(taille, larg / Math.max(...mesure)), W = Math.max(...mesure) * s + s * .5; // s : taille des lettres, en unités du mur
-  let y = 0; const bases = L.map(([, k], i) => y += i ? s * inter * (k * .55 + .45) * (k < 1 ? .84 : 1) : s * 1.15), H = y + s * .75, r = Math.min(150, 2048 / W);
+  let y = 0; const bases = L.map(([, k], i) => y += !i ? s * 1.15 : L[i - 1][1] < 1 ? s * k * 1.3 : s * inter * (k * .55 + .45)), H = y + s * .75, r = Math.min(150, 2048 / W);
   c.width = Math.ceil(W * r); c.height = Math.ceil(H * r); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textAlign = gauche ? 'left' : 'center';
-  L.forEach(([x, k], i) => { g.font = police(s * k * r); g.fillText(x, (gauche ? s * .25 : W / 2) * r, bases[i] * r); g.strokeStyle = '#fff'; g.lineJoin = 'round'; g.lineWidth = s * k * r * .014; g.strokeText(x, (gauche ? s * .25 : W / 2) * r, bases[i] * r); }); t.needsUpdate = true;
-  const m = new T.Mesh(plan1, encre(t)); m.scale.set(W, H, 1); m.rotation.z = angle; return dejaEcrits[cle] = Object.assign(m, { W, H, s, base: bases[0] });
+  L.forEach(([x, k], i) => { g.font = police(s * k * r); g.fillText(x, (gauche ? s * .25 : W / 2) * r, bases[i] * r); }); t.needsUpdate = true;
+  const m = new T.Mesh(plan1, encre(t)); m.scale.set(W, H, 1); return dejaEcrits[cle] = Object.assign(m, { W, H, s, base: bases[0] });
 }
 const trait = (() => { const [c, t] = toile(); c.width = 512; c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 512, 32); g.strokeStyle = '#fff'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(8, 18); g.bezierCurveTo(150, 8, 330, 24, 504, 12); g.stroke(); return t; })(); // le trait sous le nom qu'on survole
 
-/* ---------- Les planches ; le nom de chaque pièce est écrit au crayon sur la tranche ---------- */
+/* ---------- Les planches ; le nom de chaque pièce est peint sur la tranche ---------- */
 const planches = Array.from({ length: NP }, (_, i) => { const [c, t] = toile(), u = { uNm: { value: t }, uLg: { value: 1 } };
   const mat = materiau('peuplier', { axe: [1, 0, .02], moelle: [0, -2.2, -1.2], graine: 11 + i * 3, stries: .25, contraste: .42, freq: 5, onde: .5, relief: .5, clair: '#d9c096', fonce: '#a88252', cle: 'planche', uniformes: u, fsDecl: 'uniform sampler2D uNm; uniform float uLg;',
     fsCouleur: `if(vNo.z>.9){ float nm=texture2D(uNm,vec2(vP.x/uLg+.5,vP.y/${EP.toFixed(3)}+1.)).r; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.009,.008),nm*.96); }` }); mat.envMap = env; mat.shadowSide = T.FrontSide;
   const m = new T.Mesh(new T.BufferGeometry(), mat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return Object.assign(m, { c, t, u }); });
 const RES = 190; let fontes = false;
-function ecrireNoms(m, L, ps, x0) { const c = m.c, k = Math.min(RES, 4096 / L); c.width = Math.round(L * k); c.height = Math.round(EP * k); const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.font = `${.225 * k}px "Playwrite FR"`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.strokeStyle = '#fff'; g.lineWidth = .007 * k; ps.forEach(p => { g.fillText(p.nom, (p.x - x0) * k, c.height * .63); g.strokeText(p.nom, (p.x - x0) * k, c.height * .63); }); m.t.dispose(); m.t.needsUpdate = true; m.u.uLg.value = L; }
+function ecrireNoms(m, L, ps, x0) { const c = m.c, k = Math.min(RES, 4096 / L); c.width = Math.round(L * k); c.height = Math.round(EP * k); const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.font = `${.215 * k}px "Ernaiart"`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; ps.forEach(p => g.fillText(p.nom, (p.x - x0) * k, c.height * .66)); m.t.dispose(); m.t.needsUpdate = true; m.u.uLg.value = L; }
 // les poutres du plafond, où pendent les abat-jour
 const bPoutre = materiau('frene', { axe: [1, 0, .01], moelle: [0, -1.1, -1.4], graine: 23, stries: .4, contraste: .5, freq: 4, onde: .7, relief: .6, clair: '#c8a271', fonce: '#8a6238' }); bPoutre.envMap = env; bPoutre.shadowSide = T.FrontSide;
 const poutres = Array.from({ length: 6 }, () => { const m = new T.Mesh(planche(70, EPP, PROFP, .07, 4), bPoutre); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; });
@@ -193,7 +205,7 @@ function ranger(mur) {
 }
 function placer() {
   const a = th.w / th.h, port = a < 1.1, acc = ici === ACCUEIL, D = port ? ici.etroit || ranger(ici) : ici.large; Object.assign(G, { a, port });
-  const titre = port ? ecrire(ici.legende || ici.titre, { taille: 1.05, larg: 5.7, gauche: true, angle: .03 }) : ecrire(ici.titre, { taille: acc ? 1.4 : 1.15, larg: 5.3, gauche: true, angle: .03 });
+  const titre = port ? ecrire(ici.legende || ici.titre, { taille: 1.05, larg: 5.7, gauche: true }) : ecrire(ici.titre, { taille: 1.15, larg: 5.4, gauche: true });
   const vw = port ? 6.9 : Math.max(LARGM, HAUTM * a), vh = vw / a, dist = vh / 2 / TG + PROF * .7, haut = port ? EPP + .55 + titre.H : DESSUS, yc = haut - vh / 2;
   // une pièce loin du mur paraît décalée vers le bord : où écrire son nom pour qu'il tombe dessous
   const surMur = (x, y, z) => { const k = dist / (dist - z); return [x * k, port ? y : yc + (y - yc) * k]; };
@@ -211,12 +223,12 @@ function placer() {
   let n = 0; attaches.forEach(m => m.visible = false);
   for (const p of liste) {
     p.ecrit = null; if (D.places?.[p.id]) { [p.x, p.y, p.ech = 1] = D.places[p.id];
-      if (!acc) { const [x, y] = surMur(p.x, p.y, p.z), e = ecrire([p.nom], { taille: port ? .33 : .34 }); e.position.set(x, y - (p.extra ? 1.25 : p.pose === 'mur' ? .6 : .6 + p.demi * .06) - (port ? .15 : 0), .015); ecrits.add(e); p.ecrit = [x, e.position.y, e.W, e.H * .8]; } }
+      if (!acc) { const [x, y] = surMur(p.x, p.y, p.z), e = ecrire([p.nom], { taille: .34 }); e.position.set(x, y - (p.extra ? 1.25 : p.pose === 'mur' ? .6 : .6 + p.demi * .06) - (port ? .15 : 0), .015); ecrits.add(e); p.ecrit = [x, e.position.y, e.W, e.H * .8]; } }
     if (p.fil) { const pl = Math.min(...hautsP.filter(y => y > p.y)); p.long = (pl - p.y) / p.ech - p.tete; p.fil(p.long); const m = attaches[n++]; m.visible = true; m.position.set(p.x, pl - .06, p.z); }
   }
   // à l'accueil : le nom de chaque catégorie, et le trait qui se tire dessous au survol
   if (acc) { const rangees = D.legendes, lig = i => port ? rangees[i >> 1] : rangees[i < 3 ? 0 : 1];
-    MURS.forEach((m, i) => { const p = faites[m.embleme], [x] = surMur(p.x, p.y, p.z), e = ecrire(m.legende || [m.nom], { taille: port ? .3 : .38, larg: port ? 3.2 : 4, inter: 1.42 }); e.position.set(x, lig(i) - e.H / 2 + e.base - .1, .015); ecrits.add(e); p.ecrit = [x, e.position.y, e.W, e.H];
+    MURS.forEach((m, i) => { const p = faites[m.embleme], [x] = surMur(p.x, p.y, p.z), e = ecrire(m.legende || [m.nom], { taille: port ? .31 : .38, larg: port ? 3.1 : 4 }); e.position.set(x, lig(i) - e.H / 2 + e.base - .1, .015); ecrits.add(e); p.ecrit = [x, e.position.y, e.W, e.H];
       const u = p.trait ||= new T.Mesh(plan0, encre(trait, { uLong: { value: 0 } })), W = e.W - e.s * .5; u.scale.set(W, W / 16, 1); u.position.set(x - W / 2, e.position.y - e.H / 2 + e.s * .28, .016); ecrits.add(u); }); }
 
   // le titre du mur
@@ -263,7 +275,7 @@ $('#menu').addEventListener('focusout', e => { if (e.relatedTarget && !e.current
 const duMur = () => MURS.find(m => m.id === decodeURIComponent(location.hash.slice(1))) || ACCUEIL;
 function habiller() { // ce qui, dans la page, dépend du mur
   const acc = ici === ACCUEIL, i = MURS.indexOf(ici), apres = MURS[(i + 1) % MURS.length];
-  h1.textContent = ici.nom; document.title = acc ? ici.nom : `${ici.nom} – Xan Ducasse`; retour.hidden = suite.hidden = acc; document.body.classList.toggle('mur', !acc); suite.href = '#' + apres.id; suite.textContent = `Mur suivant : ${apres.nom}`;
+  h1.textContent = ici.nom; document.title = acc ? ici.nom : `${ici.nom} – ERNAIART`; retour.hidden = suite.hidden = acc; document.body.classList.toggle('mur', !acc); suite.href = '#' + apres.id; suite.textContent = `Mur suivant : ${apres.nom}`;
   liste.querySelectorAll('a').forEach((a, k) => k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
 function aller() {
@@ -274,7 +286,7 @@ function aller() {
 }
 history.scrollRestoration = 'manual'; addEventListener('hashchange', aller);
 document.querySelectorAll('header .nom, #retour').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (location.hash) history.pushState(null, '', location.pathname + location.search); aller(); }));
-$('.ecrire').addEventListener('click', e => { e.preventDefault(); M.poser(); ouvrir(false); scrollTo({ top: document.documentElement.scrollHeight, behavior: calme ? 'auto' : 'smooth' }); });
+document.querySelectorAll('.ecrire, .joindre').forEach(a => a.addEventListener('click', e => { e.preventDefault(); M.poser(); ouvrir(false); $('#contact').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); }));
 const voile = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshBasicMaterial({ color: '#4a4741', transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); scene.add(voile);
 let sx = 0, sy = 0, mx = 0, my = 0, s = scrollY / innerHeight, vx = 0, xp = 0; addEventListener('pointermove', e => { sx = e.clientX / innerWidth - .5; sy = e.clientY / innerHeight - .5; }, { passive: true });
 
@@ -304,7 +316,7 @@ th.surImage.push((dt, t) => {
   voile.position.set(cam.position.x, cam.position.y, cam.position.z - 12); voile.material.opacity = M.k * .86; voile.visible = M.k > .01; voile.material.color.set('#57534c').lerp(cA.set('#1e1d1c'), nuit);
   document.body.classList.toggle('nuit', clair); bt.style.visibility = retour.style.visibility = M.prise ? 'hidden' : ''; $('#fin>div').style.opacity = M.prise ? 0 : lisse(G.tot - .75, G.tot - .3, s);
 });
-document.fonts.load('40px "Playwrite FR"').then(() => { fontes = true; ici = duMur(); th.taille(); M.changer(ici.pieces.map(piece), ici === ACCUEIL); habiller(); nommer(); th.demarre();
+document.fonts.load('40px "Ernaiart"').then(() => { fontes = true; ici = duMur(); th.taille(); M.changer(ici.pieces.map(piece), ici === ACCUEIL); habiller(); nommer(); th.demarre();
   // les autres murs se préparent une pièce à la fois, quand le navigateur n'a rien d'autre à faire
   const reste = MURS.flatMap(m => m.pieces), plusTard = window.requestIdleCallback || (f => setTimeout(f, 200)), suivante = () => { const id = reste.shift(); if (id) { piece(id); plusTard(suivante); } }; setTimeout(() => plusTard(suivante), 1500); });
 window.__demo = { th, faites, M, G, get fil() { return fil; }, h: v => { hr = but = v; } };
